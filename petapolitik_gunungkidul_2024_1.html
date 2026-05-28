@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petapolitik Gunungkidul · DPRD 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4efe6;
+    --paper-2: #ebe4d6;
+    --ink: #1a1812;
+    --ink-soft: #4a4338;
+    --rule: #2a261d;
+    --accent: #b8341c;
+    --accent-2: #c8923a;
+    --kursi: #1b3a4a;
+    --gold: #c8923a;
+    --grid: rgba(26,24,18,0.08);
+    --shadow: rgba(26,24,18,0.12);
+  }
+  /* Partai colors */
+  .c-PKB{--c:#0f8a4f}.c-GERINDRA{--c:#d62027}.c-PDIP{--c:#a31d29}
+  .c-GOLKAR{--c:#f7c61b}.c-NASDEM{--c:#1b6dc5}.c-BURUH{--c:#7a3a0a}
+  .c-GELORA{--c:#0d8a8a}.c-PKS{--c:#16683e}.c-PKN{--c:#5e3997}
+  .c-HANURA{--c:#b86a00}.c-GARUDA{--c:#2b3a55}.c-PAN{--c:#1473b3}
+  .c-PBB{--c:#0a5c3a}.c-DEMOKRAT{--c:#0a4a83}.c-PSI{--c:#c81e2f}
+  .c-PERINDO{--c:#1a7ab8}.c-PPP{--c:#0b6c3a}.c-UMMAT{--c:#2a3458}
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    background:
+      repeating-linear-gradient(0deg, transparent 0, transparent 28px, rgba(26,24,18,0.012) 28px, rgba(26,24,18,0.012) 29px),
+      var(--paper);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 28px 80px; }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    border-top: 4px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0 14px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .masthead::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -4px;
+    height: 1px; background: var(--rule);
+  }
+  .mast-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .mast-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-variation-settings: 'opsz' 144;
+    font-size: clamp(38px, 5.5vw, 64px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 6px 0 2px;
+  }
+  .title em {
+    font-style: italic; font-weight: 400;
+    color: var(--accent);
+    font-variation-settings: 'opsz' 144;
+  }
+  .subtitle {
+    font-family: 'Fraunces', serif;
+    font-size: 17px; font-style: italic; font-weight: 400;
+    color: var(--ink-soft); margin-top: 4px;
+  }
+  .mast-stat {
+    font-family: 'IBM Plex Mono', monospace;
+    text-align: right; font-size: 10.5px;
+    letter-spacing: 0.08em; line-height: 1.6;
+    color: var(--ink-soft); text-transform: uppercase;
+  }
+  .mast-stat b { display: block; color: var(--ink); font-size: 22px; font-weight: 600; letter-spacing: 0; }
+
+  /* ============ KPI STRIP ============ */
+  .kpi {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 28px;
+  }
+  .kpi-cell {
+    padding: 14px 16px;
+    border-right: 1px solid var(--grid);
+    position: relative;
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 28px; line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .kpi-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; color: var(--ink-soft); margin-top: 4px;
+  }
+
+  /* ============ MAIN NAV TABS ============ */
+  .main-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border-bottom: 2px solid var(--rule);
+  }
+  .nav-btn {
+    flex: 1;
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 14px 10px 11px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-soft);
+    border-bottom: 4px solid transparent;
+    transition: all 0.15s;
+    text-align: center;
+    letter-spacing: -0.005em;
+  }
+  .nav-btn:hover { color: var(--ink); background: var(--paper-2); }
+  .nav-btn.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+  }
+  .nav-btn small {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ============ LAYOUT GRID ============ */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+  /* ============ SECTION HEADER ============ */
+  .sect-h {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rule);
+    margin-bottom: 14px;
+  }
+  .sect-t {
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 19px;
+    letter-spacing: -0.005em;
+  }
+  .sect-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ============ MAP ============ */
+  .map-card {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 16px;
+  }
+  .map-controls {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .map-ctrl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .map-ctrl:hover { background: var(--ink); color: var(--paper); }
+  .map-ctrl.active { background: var(--ink); color: var(--paper); }
+  #map-svg {
+    width: 100%; height: 460px;
+    background: var(--paper);
+    border: 1px solid var(--grid);
+    display: block;
+  }
+  .kec-path {
+    stroke: var(--rule); stroke-width: 0.6;
+    cursor: pointer; transition: filter 0.15s, stroke-width 0.15s;
+  }
+  .kec-path:hover { stroke-width: 1.6; filter: brightness(1.1); }
+  .kec-path.selected { stroke-width: 2.4; stroke: var(--ink); }
+  .kec-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8.5px; font-weight: 500;
+    fill: var(--ink); text-anchor: middle;
+    pointer-events: none;
+    paint-order: stroke; stroke: var(--paper); stroke-width: 2.4;
+  }
+
+  /* ============ LEGEND ============ */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--grid);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+  }
+  .leg-item { display: flex; align-items: center; gap: 5px; }
+  .leg-sw { width: 13px; height: 13px; border: 1px solid var(--rule); }
+
+  /* ============ PANEL ============ */
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 18px 20px;
+  }
+  .panel-h {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .panel-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 900; font-size: 28px;
+    letter-spacing: -0.015em;
+  }
+  .panel-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 3px 8px; border: 1px solid var(--rule);
+  }
+  .panel-sub {
+    font-family: 'Fraunces', serif; font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px; margin-bottom: 14px;
+    padding-bottom: 12px; border-bottom: 1px dotted var(--rule);
+  }
+  .panel-pemilih {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-bottom: 16px;
+  }
+  .pmlh-cell {
+    padding: 8px 12px 8px 0;
+    border-right: 1px solid var(--grid);
+  }
+  .pmlh-cell:last-child { border-right: none; padding-right: 0; }
+  .pmlh-l {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 2px;
+  }
+  .pmlh-v {
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 18px;
+  }
+
+  /* ============ PARTY TABLE ============ */
+  .ptable { width: 100%; border-collapse: collapse; }
+  .ptable th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-soft);
+    text-align: left; padding: 8px 6px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 500;
+  }
+  .ptable th.r { text-align: right; }
+  .ptable td {
+    padding: 6px 6px;
+    border-bottom: 1px dotted var(--grid);
+    vertical-align: middle;
+    font-size: 13px;
+  }
+  .ptable tr:last-child td { border-bottom: none; }
+  .ptable tr.winner td { background: rgba(184,52,28,0.06); }
+  .p-rank {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; color: var(--ink-soft);
+    width: 18px;
+  }
+  .p-swatch {
+    display: inline-block;
+    width: 12px; height: 12px;
+    background: var(--c, #999);
+    margin-right: 8px;
+    vertical-align: -2px;
+    border: 0.5px solid rgba(0,0,0,0.18);
+  }
+  .p-name { font-weight: 600; }
+  .p-bar-wrap {
+    position: relative;
+    height: 7px;
+    background: rgba(26,24,18,0.06);
+    width: 100%; min-width: 60px;
+  }
+  .p-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c, #999); }
+  .p-vote {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; text-align: right; font-weight: 500;
+  }
+  .p-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; text-align: right; color: var(--ink-soft); width: 50px;
+  }
+  .p-kursi {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; font-weight: 600;
+    background: var(--kursi); color: var(--paper);
+    padding: 2px 7px; min-width: 22px; text-align: center;
+  }
+  .p-kursi.zero {
+    background: transparent; color: var(--grid);
+    border: 1px solid var(--grid);
+  }
+
+  /* ============ DAPIL TABS ============ */
+  .dapil-tabs {
+    display: flex; gap: 0; margin-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dapil-tab {
+    flex: 1;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 10px 6px 8px;
+    background: transparent; border: none; cursor: pointer;
+    color: var(--ink-soft);
+    border-bottom: 3px solid transparent;
+    transition: all 0.12s;
+    text-align: center;
+  }
+  .dapil-tab:hover { color: var(--ink); }
+  .dapil-tab.active {
+    color: var(--ink); border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .dapil-tab small {
+    display: block; font-size: 9.5px; color: var(--ink-soft);
+    margin-top: 1px; letter-spacing: 0.04em;
+  }
+
+  /* ============ STORY BLOCKS ============ */
+  .story {
+    padding: 18px 22px;
+    background: var(--paper-2);
+    border-left: 4px solid var(--accent);
+    margin-bottom: 24px;
+  }
+  .story h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .story p {
+    font-family: 'Fraunces', serif;
+    font-size: 15px; line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .story p + p { margin-top: 6px; }
+  .story strong { color: var(--ink); font-weight: 700; }
+
+  /* ============ KURSI VISUAL ============ */
+  .kursi-row {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    padding: 14px 0;
+  }
+  .kursi-seat {
+    width: 22px; height: 22px;
+    background: var(--c, var(--ink-soft));
+    border: 0.5px solid rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8.5px; color: white;
+    font-weight: 600;
+  }
+
+  /* ============ CALEG CARDS ============ */
+  .caleg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .caleg-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+    position: relative;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .caleg-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 3px 3px 0 var(--rule);
+  }
+  .caleg-card.elected {
+    border-left: 4px solid var(--accent);
+    background: linear-gradient(180deg, rgba(184,52,28,0.04), var(--paper) 60%);
+  }
+  .caleg-card.elected::after {
+    content: 'TERPILIH';
+    position: absolute;
+    top: 10px; right: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.14em;
+    background: var(--accent);
+    color: var(--paper);
+    padding: 2px 7px;
+  }
+  .cc-rank {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+  .cc-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    padding-right: 70px;
+  }
+  .cc-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .cc-total {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .cc-total-l {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .cc-bars {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dotted var(--grid);
+  }
+  .cc-bar {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+  }
+  .cc-bar-name {
+    flex: 0 0 90px;
+    color: var(--ink-soft);
+    text-transform: capitalize;
+  }
+  .cc-bar-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(26,24,18,0.06);
+    position: relative;
+  }
+  .cc-bar-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--c, var(--ink));
+  }
+  .cc-bar-val {
+    flex: 0 0 50px;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  /* Filter row */
+  .filter-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+  .filter-row label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-soft); align-self: center; margin-right: 4px;
+  }
+  .filter-row select, .filter-row input {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .filter-row input[type=text] { min-width: 200px; }
+
+  /* ============ TERPILIH TABLE ============ */
+  .terpilih-table { width: 100%; border-collapse: collapse; }
+  .terpilih-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-soft);
+    text-align: left; padding: 10px 8px;
+    border-bottom: 2px solid var(--rule);
+    font-weight: 500;
+    background: var(--paper-2);
+  }
+  .terpilih-table th.r { text-align: right; }
+  .terpilih-table td {
+    padding: 9px 8px;
+    border-bottom: 1px dotted var(--grid);
+    vertical-align: middle;
+  }
+  .terpilih-table tr:hover td { background: rgba(184,52,28,0.04); }
+  .t-rank {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; color: var(--ink-soft);
+    width: 24px;
+  }
+  .t-nama {
+    font-family: 'Fraunces', serif;
+    font-size: 15px; font-weight: 600;
+  }
+  .t-dapil {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2px 6px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 2px solid var(--rule);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Tooltips on map */
+  #tt {
+    position: absolute; pointer-events: none;
+    background: var(--ink); color: var(--paper);
+    padding: 8px 10px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    line-height: 1.4;
+    border-radius: 0;
+    opacity: 0; transition: opacity 0.1s;
+    z-index: 100;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+    max-width: 220px;
+  }
+  #tt .tt-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 14px;
+    margin-bottom: 3px; color: var(--paper);
+  }
+  #tt .tt-row { display: flex; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="mast-row">
+      <div>
+        <div class="mast-meta">Hasil Pemilihan Umum &nbsp;·&nbsp; DPRD Kabupaten Gunungkidul &nbsp;·&nbsp; Februari—Mei 2024</div>
+        <h1 class="title">Petapolitik <em>Gunungkidul</em></h1>
+        <div class="subtitle">Sebaran suara, kursi, &amp; 45 anggota DPRD terpilih per daerah pemilihan</div>
+      </div>
+      <div class="mast-stat">
+        Total Suara Sah
+        <b>503.867</b>
+        18 Kecamatan · 5 Dapil · 45 Kursi · 326 Caleg
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI -->
+  <div class="kpi">
+    <div class="kpi-cell">
+      <div class="kpi-label">Pemenang Kabupaten</div>
+      <div class="kpi-val" id="kpi-winner">—</div>
+      <div class="kpi-sub" id="kpi-winner-sub">—</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Kursi Tertinggi</div>
+      <div class="kpi-val" id="kpi-kursi">—</div>
+      <div class="kpi-sub" id="kpi-kursi-sub">dari 45 kursi DPRD</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Caleg Suara Tertinggi</div>
+      <div class="kpi-val" id="kpi-topcaleg" style="font-size: 22px">—</div>
+      <div class="kpi-sub" id="kpi-topcaleg-sub">—</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Partisipasi (DPT)</div>
+      <div class="kpi-val" id="kpi-part">—</div>
+      <div class="kpi-sub" id="kpi-part-sub">—</div>
+    </div>
+  </div>
+
+  <!-- MAIN NAV -->
+  <nav class="main-nav">
+    <button class="nav-btn active" data-view="peta">
+      Peta &amp; Suara<small>Per Kecamatan</small>
+    </button>
+    <button class="nav-btn" data-view="dapil">
+      Daerah Pemilihan<small>5 Dapil · 45 Kursi</small>
+    </button>
+    <button class="nav-btn" data-view="caleg">
+      Calon Anggota<small>326 Caleg</small>
+    </button>
+    <button class="nav-btn" data-view="terpilih">
+      Anggota Terpilih<small>45 Anggota DPRD</small>
+    </button>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: PETA & SUARA                                            -->
+  <!-- ============================================================ -->
+  <div class="view active" id="view-peta">
+
+    <div class="story">
+      <h3>Lima dapil, lima cerita berbeda.</h3>
+      <p><strong>PDI Perjuangan</strong> memenangi perolehan suara kabupaten (19,33%) sekaligus meraih 8 kursi terbanyak, namun secara kewilayahan tidak menguasai mayoritas dapil. <strong>NasDem</strong> justru paling merata, menang di 5 kecamatan dan dua dapil (2 &amp; 5). <strong>Gerindra</strong> dominan di lingkar utara—Ngawen, Semin, Tanjungsari—dan tergeser di selatan. <strong>PKS</strong> hanya satu kemenangan tunggal (Paliyan, 23,2%), tapi cukup untuk merebut kursi di setiap dapil. Klik kecamatan pada peta untuk membaca detilnya.</p>
+    </div>
+
+    <div class="grid">
+      <div class="map-card">
+        <div class="sect-h">
+          <div class="sect-t">Peta Sebaran</div>
+          <div class="sect-meta">Klik kecamatan untuk detail</div>
+        </div>
+        <div class="map-controls" id="map-modes">
+          <button class="map-ctrl active" data-mode="winner">Pemenang</button>
+          <button class="map-ctrl" data-mode="PDIP">PDI Perjuangan</button>
+          <button class="map-ctrl" data-mode="NASDEM">NasDem</button>
+          <button class="map-ctrl" data-mode="PKB">PKB</button>
+          <button class="map-ctrl" data-mode="GOLKAR">Golkar</button>
+          <button class="map-ctrl" data-mode="GERINDRA">Gerindra</button>
+          <button class="map-ctrl" data-mode="PKS">PKS</button>
+          <button class="map-ctrl" data-mode="PAN">PAN</button>
+          <button class="map-ctrl" data-mode="dapil">Daerah Pemilihan</button>
+          <button class="map-ctrl" data-mode="partisipasi">Partisipasi</button>
+        </div>
+        <svg id="map-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="panel" id="detail-panel">
+        <div class="panel-h">
+          <div class="panel-name" id="d-name">Kabupaten Gunungkidul</div>
+          <div class="panel-tag" id="d-tag">Agregat 18 Kecamatan</div>
+        </div>
+        <div class="panel-sub" id="d-sub">Pilih kecamatan pada peta untuk melihat rincian per wilayah.</div>
+        <div class="panel-pemilih" id="d-pemilih"></div>
+        <div class="sect-h" style="margin-bottom: 8px">
+          <div class="sect-t" style="font-size: 14px">Perolehan Suara Partai</div>
+          <div class="sect-meta" id="d-suara-meta">18 Partai</div>
+        </div>
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th style="width: 22px"></th>
+              <th>Partai</th>
+              <th class="r" style="width: 30%">Suara</th>
+              <th class="r" style="width: 50px">%</th>
+              <th class="r" style="width: 40px">Kursi</th>
+            </tr>
+          </thead>
+          <tbody id="d-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <div class="sect-h">
+        <div class="sect-t">Pemenang per Kecamatan</div>
+        <div class="sect-meta">Ranking partai teratas per wilayah</div>
+      </div>
+      <table class="ptable">
+        <thead>
+          <tr>
+            <th>Kecamatan</th>
+            <th>Dapil</th>
+            <th>Pemenang</th>
+            <th class="r">Suara</th>
+            <th class="r">%</th>
+            <th class="r">Total Sah</th>
+            <th class="r">DPT</th>
+            <th class="r">Partisipasi</th>
+          </tr>
+        </thead>
+        <tbody id="kec-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: DAERAH PEMILIHAN                                        -->
+  <!-- ============================================================ -->
+  <div class="view" id="view-dapil">
+    <div class="map-card">
+      <div class="sect-h">
+        <div class="sect-t">Daerah Pemilihan · Distribusi Kursi</div>
+        <div class="sect-meta">45 kursi · 5 dapil · 9 partai memperoleh kursi</div>
+      </div>
+      <div class="dapil-tabs" id="dapil-tabs"></div>
+      <div id="dapil-content"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: CALEG                                                   -->
+  <!-- ============================================================ -->
+  <div class="view" id="view-caleg">
+    <div class="story">
+      <h3>326 calon anggota dari 9 partai peraih kursi.</h3>
+      <p>Setiap caleg ditampilkan dengan total perolehan suara dan sebaran per kecamatan dalam daerah pemilihannya. Tanda <strong style="color:var(--accent)">TERPILIH</strong> berarti caleg tersebut termasuk yang menempati kursi dapilnya berdasarkan ranking suara di partainya. Gunakan filter untuk menyaring per dapil, partai, atau mencari nama.</p>
+    </div>
+    <div class="filter-row">
+      <label>Dapil</label>
+      <select id="filter-dapil">
+        <option value="">Semua Dapil</option>
+        <option value="1">Dapil 1 — Wonosari, Playen</option>
+        <option value="2">Dapil 2 — Nglipar, Patuk, Ngawen, Gedangsari</option>
+        <option value="3">Dapil 3 — Karangmojo, Ponjong, Semin</option>
+        <option value="4">Dapil 4 — Tepus, Semanu, Rongkop, Girisubo</option>
+        <option value="5">Dapil 5 — Saptosari, Paliyan, Panggang, Tanjungsari, Purwosari</option>
+      </select>
+      <label>Partai</label>
+      <select id="filter-partai">
+        <option value="">Semua Partai</option>
+      </select>
+      <label>Cari</label>
+      <input type="text" id="filter-nama" placeholder="Nama caleg…">
+      <label style="margin-left: auto">Status</label>
+      <select id="filter-terpilih">
+        <option value="">Semua</option>
+        <option value="1">Hanya Terpilih</option>
+        <option value="0">Tidak Terpilih</option>
+      </select>
+    </div>
+    <div id="caleg-count" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--ink-soft);margin-bottom:10px;text-transform:uppercase"></div>
+    <div class="caleg-grid" id="caleg-grid"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: TERPILIH                                                -->
+  <!-- ============================================================ -->
+  <div class="view" id="view-terpilih">
+    <div class="story">
+      <h3>45 Anggota DPRD Gunungkidul 2024–2029.</h3>
+      <p>Distribusi: <strong>PDIP 8</strong>, <strong>PKB 7</strong>, <strong>NasDem 7</strong>, <strong>Golkar 6</strong>, <strong>Gerindra 5</strong>, <strong>PKS 5</strong>, <strong>PAN 4</strong>, <strong>Demokrat 2</strong>, <strong>PSI 1</strong>. <strong>Wulan Tustiana (NasDem · Dapil 5)</strong> menjadi caleg dengan suara tertinggi se-kabupaten dengan 10.129 suara, diikuti <strong>Rian Eko Wibowo (NasDem · Dapil 1)</strong> 10.038 suara.</p>
+    </div>
+    <div class="filter-row">
+      <label>Dapil</label>
+      <select id="t-filter-dapil">
+        <option value="">Semua</option>
+        <option value="1">Dapil 1</option>
+        <option value="2">Dapil 2</option>
+        <option value="3">Dapil 3</option>
+        <option value="4">Dapil 4</option>
+        <option value="5">Dapil 5</option>
+      </select>
+      <label>Partai</label>
+      <select id="t-filter-partai"><option value="">Semua</option></select>
+      <label>Urut</label>
+      <select id="t-sort">
+        <option value="dapil">Berdasarkan Dapil</option>
+        <option value="suara">Suara Tertinggi</option>
+        <option value="partai">Partai</option>
+        <option value="nama">Nama A-Z</option>
+      </select>
+    </div>
+    <table class="terpilih-table">
+      <thead>
+        <tr>
+          <th style="width: 24px">#</th>
+          <th>Nama</th>
+          <th>Partai</th>
+          <th>Dapil</th>
+          <th>No. Urut</th>
+          <th class="r">Suara</th>
+        </tr>
+      </thead>
+      <tbody id="terpilih-tbody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div>SUMBER · MODEL D.HASIL KABKO-DPRD · SK KPU KAB. GUNUNGKIDUL NO. 491/2024</div>
+    <div>DIBANGUN DARI 5 BERITA ACARA REKAPITULASI · 326 CALEG · 45 ANGGOTA TERPILIH</div>
+  </footer>
+</div>
+
+<div id="tt"></div>
+
+<script>
+const DATA = {"kabupaten":"GUNUNGKIDUL","tahun":2024,"jenis_pemilu":"DPRD Kabupaten Gunungkidul","sumber":"Model D.HASIL KABKO-DPRD + SK KPU Kab. Gunungkidul No. 491/2024","total_kursi":45,"total_suara_sah":503867,"partai_urut":["PKB","GERINDRA","PDIP","GOLKAR","NASDEM","BURUH","GELORA","PKS","PKN","HANURA","GARUDA","PAN","PBB","DEMOKRAT","PSI","PERINDO","PPP","UMMAT"],"partai_no":{"PKB":1,"GERINDRA":2,"PDIP":3,"GOLKAR":4,"NASDEM":5,"BURUH":6,"GELORA":7,"PKS":8,"PKN":9,"HANURA":10,"GARUDA":11,"PAN":12,"PBB":13,"DEMOKRAT":14,"PSI":15,"PERINDO":16,"PPP":17,"UMMAT":24},"alokasi_kursi":{"1":9,"2":8,"3":10,"4":9,"5":9},"dapil_kecamatan":{"1":["WONOSARI","PLAYEN"],"2":["NGLIPAR","PATUK","NGAWEN","GEDANGSARI"],"3":["KARANGMOJO","PONJONG","SEMIN"],"4":["TEPUS","SEMANU","RONGKOP","GIRISUBO"],"5":["SAPTOSARI","PALIYAN","PANGGANG","TANJUNGSARI","PURWOSARI"]},"suara_partai":{"1":{"WONOSARI":{"PKB":8700,"GERINDRA":5437,"PDIP":9109,"GOLKAR":9937,"NASDEM":8059,"BURUH":264,"GELORA":206,"PKS":3918,"PKN":74,"HANURA":48,"GARUDA":75,"PAN":5053,"PBB":60,"DEMOKRAT":930,"PSI":3650,"PERINDO":593,"PPP":1805,"UMMAT":904},"PLAYEN":{"PKB":10461,"GERINDRA":5400,"PDIP":5405,"GOLKAR":2361,"NASDEM":3951,"BURUH":100,"GELORA":182,"PKS":1651,"PKN":76,"HANURA":27,"GARUDA":43,"PAN":2657,"PBB":46,"DEMOKRAT":4810,"PSI":683,"PERINDO":161,"PPP":575,"UMMAT":1330}},"2":{"NGLIPAR":{"PKB":1008,"GERINDRA":1505,"PDIP":1075,"GOLKAR":7619,"NASDEM":4288,"BURUH":33,"GELORA":64,"PKS":3002,"PKN":12,"HANURA":15,"GARUDA":26,"PAN":752,"PBB":16,"DEMOKRAT":1062,"PSI":77,"PERINDO":61,"PPP":1295,"UMMAT":72},"PATUK":{"PKB":1463,"GERINDRA":2341,"PDIP":5184,"GOLKAR":701,"NASDEM":7168,"BURUH":93,"GELORA":144,"PKS":2663,"PKN":17,"HANURA":55,"GARUDA":34,"PAN":752,"PBB":11,"DEMOKRAT":1126,"PSI":138,"PERINDO":317,"PPP":643,"UMMAT":168},"NGAWEN":{"PKB":755,"GERINDRA":6176,"PDIP":4605,"GOLKAR":1299,"NASDEM":4155,"BURUH":33,"GELORA":57,"PKS":1484,"PKN":5,"HANURA":18,"GARUDA":18,"PAN":189,"PBB":11,"DEMOKRAT":2947,"PSI":138,"PERINDO":32,"PPP":414,"UMMAT":43},"GEDANGSARI":{"PKB":1806,"GERINDRA":779,"PDIP":3877,"GOLKAR":1079,"NASDEM":9693,"BURUH":48,"GELORA":89,"PKS":1893,"PKN":9,"HANURA":10,"GARUDA":34,"PAN":4594,"PBB":13,"DEMOKRAT":267,"PSI":257,"PERINDO":21,"PPP":803,"UMMAT":29}},"3":{"KARANGMOJO":{"PKB":3125,"GERINDRA":3409,"PDIP":4640,"GOLKAR":3068,"NASDEM":9872,"BURUH":75,"GELORA":104,"PKS":1653,"PKN":28,"HANURA":132,"GARUDA":35,"PAN":8078,"PBB":16,"DEMOKRAT":421,"PSI":606,"PERINDO":669,"PPP":69,"UMMAT":178},"PONJONG":{"PKB":6190,"GERINDRA":1300,"PDIP":9272,"GOLKAR":4040,"NASDEM":6004,"BURUH":107,"GELORA":161,"PKS":2492,"PKN":17,"HANURA":144,"GARUDA":42,"PAN":4595,"PBB":31,"DEMOKRAT":158,"PSI":227,"PERINDO":1307,"PPP":78,"UMMAT":90},"SEMIN":{"PKB":4595,"GERINDRA":9180,"PDIP":8074,"GOLKAR":7432,"NASDEM":1595,"BURUH":35,"GELORA":202,"PKS":4034,"PKN":10,"HANURA":21,"GARUDA":13,"PAN":643,"PBB":3,"DEMOKRAT":482,"PSI":141,"PERINDO":98,"PPP":46,"UMMAT":63}},"4":{"TEPUS":{"PKB":3350,"GERINDRA":1559,"PDIP":9818,"GOLKAR":982,"NASDEM":2747,"BURUH":56,"GELORA":100,"PKS":2154,"PKN":191,"HANURA":1377,"GARUDA":25,"PAN":1778,"PBB":13,"DEMOKRAT":78,"PSI":128,"PERINDO":87,"PPP":56,"UMMAT":359},"SEMANU":{"PKB":4596,"GERINDRA":5073,"PDIP":9465,"GOLKAR":4547,"NASDEM":1875,"BURUH":140,"GELORA":149,"PKS":4347,"PKN":115,"HANURA":512,"GARUDA":52,"PAN":7165,"PBB":20,"DEMOKRAT":219,"PSI":304,"PERINDO":98,"PPP":127,"UMMAT":1006},"RONGKOP":{"PKB":5636,"GERINDRA":728,"PDIP":2015,"GOLKAR":4364,"NASDEM":3322,"BURUH":35,"GELORA":61,"PKS":739,"PKN":31,"HANURA":15,"GARUDA":22,"PAN":1462,"PBB":6,"DEMOKRAT":71,"PSI":137,"PERINDO":31,"PPP":40,"UMMAT":1270},"GIRISUBO":{"PKB":3544,"GERINDRA":729,"PDIP":4106,"GOLKAR":2287,"NASDEM":3339,"BURUH":31,"GELORA":75,"PKS":237,"PKN":19,"HANURA":35,"GARUDA":18,"PAN":1335,"PBB":10,"DEMOKRAT":83,"PSI":84,"PERINDO":19,"PPP":50,"UMMAT":570}},"5":{"SAPTOSARI":{"PKB":4862,"GERINDRA":2034,"PDIP":6823,"GOLKAR":2506,"NASDEM":9120,"BURUH":39,"GELORA":131,"PKS":621,"PKN":12,"HANURA":15,"GARUDA":21,"PAN":160,"PBB":9,"DEMOKRAT":88,"PSI":467,"PERINDO":21,"PPP":66,"UMMAT":55},"PALIYAN":{"PKB":2176,"GERINDRA":1879,"PDIP":4439,"GOLKAR":3067,"NASDEM":1752,"BURUH":40,"GELORA":79,"PKS":4970,"PKN":10,"HANURA":13,"GARUDA":24,"PAN":1002,"PBB":12,"DEMOKRAT":118,"PSI":1701,"PERINDO":33,"PPP":64,"UMMAT":45},"PANGGANG":{"PKB":3165,"GERINDRA":1112,"PDIP":5055,"GOLKAR":2058,"NASDEM":4756,"BURUH":45,"GELORA":96,"PKS":2482,"PKN":56,"HANURA":11,"GARUDA":19,"PAN":486,"PBB":6,"DEMOKRAT":102,"PSI":254,"PERINDO":22,"PPP":82,"UMMAT":76},"TANJUNGSARI":{"PKB":1425,"GERINDRA":5976,"PDIP":2506,"GOLKAR":1100,"NASDEM":1796,"BURUH":65,"GELORA":105,"PKS":788,"PKN":194,"HANURA":16,"GARUDA":24,"PAN":4637,"PBB":16,"DEMOKRAT":140,"PSI":839,"PERINDO":40,"PPP":90,"UMMAT":77},"PURWOSARI":{"PKB":1706,"GERINDRA":692,"PDIP":1915,"GOLKAR":3883,"NASDEM":3956,"BURUH":15,"GELORA":66,"PKS":785,"PKN":30,"HANURA":1,"GARUDA":10,"PAN":241,"PBB":7,"DEMOKRAT":163,"PSI":103,"PERINDO":84,"PPP":68,"UMMAT":206}}},"kursi_dapil":{"1":{"PKB":2,"GERINDRA":1,"PDIP":1,"GOLKAR":1,"NASDEM":1,"PKS":1,"PAN":1,"DEMOKRAT":1},"2":{"PKB":1,"GERINDRA":1,"PDIP":1,"GOLKAR":1,"NASDEM":1,"PKS":1,"PAN":1,"DEMOKRAT":1},"3":{"PKB":1,"GERINDRA":1,"PDIP":2,"GOLKAR":2,"NASDEM":2,"PKS":1,"PAN":1},"4":{"PKB":2,"GERINDRA":1,"PDIP":2,"GOLKAR":1,"NASDEM":1,"PKS":1,"PAN":1},"5":{"PKB":1,"GERINDRA":1,"PDIP":2,"GOLKAR":1,"NASDEM":2,"PKS":1,"PSI":1}},"total_kursi_partai":{"PKB":7,"GERINDRA":5,"PDIP":8,"GOLKAR":6,"NASDEM":7,"PKS":5,"PAN":4,"DEMOKRAT":2,"PSI":1},"data_pemilih":{"WONOSARI":{"dpt":70192,"sah":58822,"tidak_sah":2928,"guna":61750},"PLAYEN":{"dpt":48558,"sah":39919,"tidak_sah":1943,"guna":41862},"NGLIPAR":{"dpt":26574,"sah":21982,"tidak_sah":923,"guna":22905},"PATUK":{"dpt":27310,"sah":23018,"tidak_sah":1137,"guna":24155},"NGAWEN":{"dpt":27572,"sah":22379,"tidak_sah":1022,"guna":23401},"GEDANGSARI":{"dpt":30869,"sah":25301,"tidak_sah":958,"guna":26259},"KARANGMOJO":{"dpt":44567,"sah":36178,"tidak_sah":1641,"guna":37819},"PONJONG":{"dpt":44936,"sah":36255,"tidak_sah":1632,"guna":37887},"SEMIN":{"dpt":45433,"sah":36667,"tidak_sah":1003,"guna":37670},"TEPUS":{"dpt":30491,"sah":24858,"tidak_sah":1085,"guna":25943},"SEMANU":{"dpt":48237,"sah":39810,"tidak_sah":1700,"guna":41510},"RONGKOP":{"dpt":24502,"sah":19985,"tidak_sah":813,"guna":20798},"GIRISUBO":{"dpt":21133,"sah":16571,"tidak_sah":909,"guna":17480},"SAPTOSARI":{"dpt":31853,"sah":27050,"tidak_sah":952,"guna":28002},"PALIYAN":{"dpt":26118,"sah":21424,"tidak_sah":950,"guna":22374},"PANGGANG":{"dpt":23926,"sah":19887,"tidak_sah":964,"guna":20851},"TANJUNGSARI":{"dpt":23979,"sah":19834,"tidak_sah":1090,"guna":20924},"PURWOSARI":{"dpt":16905,"sah":13931,"tidak_sah":919,"guna":14850}},"agregat_kabupaten":{"PKB":68563,"GERINDRA":55309,"PDIP":97383,"GOLKAR":62330,"NASDEM":87448,"BURUH":1254,"GELORA":2071,"PKS":39913,"PKN":906,"HANURA":2465,"GARUDA":535,"PAN":45579,"PBB":306,"DEMOKRAT":13265,"PSI":9934,"PERINDO":3694,"PPP":6371,"UMMAT":6541},"agregat_dapil":{"1":{"PKB":19161,"GERINDRA":10837,"PDIP":14514,"GOLKAR":12298,"NASDEM":12010,"BURUH":364,"GELORA":388,"PKS":5569,"PKN":150,"HANURA":75,"GARUDA":118,"PAN":7710,"PBB":106,"DEMOKRAT":5740,"PSI":4333,"PERINDO":754,"PPP":2380,"UMMAT":2234},"2":{"PKB":5032,"GERINDRA":10801,"PDIP":14741,"GOLKAR":10698,"NASDEM":25304,"BURUH":207,"GELORA":354,"PKS":9042,"PKN":43,"HANURA":98,"GARUDA":112,"PAN":6287,"PBB":51,"DEMOKRAT":5402,"PSI":610,"PERINDO":431,"PPP":3155,"UMMAT":312},"3":{"PKB":13910,"GERINDRA":13889,"PDIP":21986,"GOLKAR":14540,"NASDEM":17471,"BURUH":217,"GELORA":467,"PKS":8179,"PKN":55,"HANURA":297,"GARUDA":90,"PAN":13316,"PBB":50,"DEMOKRAT":1061,"PSI":974,"PERINDO":2074,"PPP":193,"UMMAT":331},"4":{"PKB":17126,"GERINDRA":8089,"PDIP":25404,"GOLKAR":12180,"NASDEM":11283,"BURUH":262,"GELORA":385,"PKS":7477,"PKN":356,"HANURA":1939,"GARUDA":117,"PAN":11740,"PBB":49,"DEMOKRAT":451,"PSI":653,"PERINDO":235,"PPP":273,"UMMAT":3205},"5":{"PKB":13334,"GERINDRA":11693,"PDIP":20738,"GOLKAR":12614,"NASDEM":21380,"BURUH":204,"GELORA":477,"PKS":9646,"PKN":302,"HANURA":56,"GARUDA":98,"PAN":6526,"PBB":50,"DEMOKRAT":611,"PSI":3364,"PERINDO":200,"PPP":370,"UMMAT":459}},"pemenang_kecamatan":{"WONOSARI":{"partai":"GOLKAR","suara":9937,"total_sah":58822,"persen":16.89},"PLAYEN":{"partai":"PKB","suara":10461,"total_sah":39919,"persen":26.21},"NGLIPAR":{"partai":"GOLKAR","suara":7619,"total_sah":21982,"persen":34.66},"PATUK":{"partai":"NASDEM","suara":7168,"total_sah":23018,"persen":31.14},"NGAWEN":{"partai":"GERINDRA","suara":6176,"total_sah":22379,"persen":27.6},"GEDANGSARI":{"partai":"NASDEM","suara":9693,"total_sah":25301,"persen":38.31},"KARANGMOJO":{"partai":"NASDEM","suara":9872,"total_sah":36178,"persen":27.29},"PONJONG":{"partai":"PDIP","suara":9272,"total_sah":36255,"persen":25.57},"SEMIN":{"partai":"GERINDRA","suara":9180,"total_sah":36667,"persen":25.04},"TEPUS":{"partai":"PDIP","suara":9818,"total_sah":24858,"persen":39.5},"SEMANU":{"partai":"PDIP","suara":9465,"total_sah":39810,"persen":23.78},"RONGKOP":{"partai":"PKB","suara":5636,"total_sah":19985,"persen":28.2},"GIRISUBO":{"partai":"PDIP","suara":4106,"total_sah":16571,"persen":24.78},"SAPTOSARI":{"partai":"NASDEM","suara":9120,"total_sah":27050,"persen":33.72},"PALIYAN":{"partai":"PKS","suara":4970,"total_sah":21424,"persen":23.2},"PANGGANG":{"partai":"PDIP","suara":5055,"total_sah":19883,"persen":25.42},"TANJUNGSARI":{"partai":"GERINDRA","suara":5976,"total_sah":19834,"persen":30.13},"PURWOSARI":{"partai":"NASDEM","suara":3956,"total_sah":13931,"persen":28.4}},"pemenang_dapil":{"1":{"partai":"PKB","suara":19161,"total":98741,"persen":19.41},"2":{"partai":"NASDEM","suara":25304,"total":92680,"persen":27.3},"3":{"partai":"PDIP","suara":21986,"total":109100,"persen":20.15},"4":{"partai":"PDIP","suara":25404,"total":101224,"persen":25.1},"5":{"partai":"NASDEM","suara":21380,"total":102122,"persen":20.94}},"caleg":{"1":{"PKB":[{"nama":"ARIEF GUNADI, S.Ag., M.Pd.I.","no":1,"suara":{"WONOSARI":3264,"PLAYEN":5926},"total":9190},{"nama":"YULINDA DWI NUR RESPATI, S.E.","no":2,"suara":{"WONOSARI":1941,"PLAYEN":1458},"total":3399},{"nama":"A. PINTAJALUSUNARYO","no":3,"suara":{"WONOSARI":67,"PLAYEN":33},"total":100},{"nama":"NURLI CHASANAH","no":4,"suara":{"WONOSARI":37,"PLAYEN":13},"total":50},{"nama":"MUHAMMAD RIZQI MAYLAMIRSYAH, S.Pd.","no":5,"suara":{"WONOSARI":80,"PLAYEN":34},"total":114},{"nama":"JOYO UTOMO","no":6,"suara":{"WONOSARI":17,"PLAYEN":18},"total":35},{"nama":"ALDILA TRI WARDHANI","no":7,"suara":{"WONOSARI":14,"PLAYEN":5},"total":19},{"nama":"HARIS ABDUL AZIZ","no":8,"suara":{"WONOSARI":47,"PLAYEN":21},"total":68},{"nama":"HANIF AFADIL DAROJAT, S.M.","no":9,"suara":{"WONOSARI":1995,"PLAYEN":1732},"total":3727}],"GERINDRA":[{"nama":"RIDA MUSTHOFA","no":1,"suara":{"WONOSARI":903,"PLAYEN":3386},"total":4289},{"nama":"AGUS PRIYANTO, S.H., M.M.","no":2,"suara":{"WONOSARI":2038,"PLAYEN":458},"total":2496},{"nama":"ARIYANI DWI UTAMI","no":3,"suara":{"WONOSARI":99,"PLAYEN":89},"total":188},{"nama":"HENDRO CAHYONO","no":4,"suara":{"WONOSARI":93,"PLAYEN":49},"total":142},{"nama":"SUGIYANTORO","no":5,"suara":{"WONOSARI":857,"PLAYEN":146},"total":1003},{"nama":"INGGIT SETYOWATI","no":6,"suara":{"WONOSARI":46,"PLAYEN":17},"total":63},{"nama":"LUSI FITRIYANI","no":7,"suara":{"WONOSARI":27,"PLAYEN":25},"total":52},{"nama":"NGADIYONO, S.E.","no":8,"suara":{"WONOSARI":99,"PLAYEN":167},"total":266},{"nama":"CHAIRUNISA AVIDANINTA, S.I.Kom.","no":9,"suara":{"WONOSARI":52,"PLAYEN":44},"total":96}],"PDIP":[{"nama":"Drs. SUGITO, M.SI.","no":1,"suara":{"WONOSARI":3617,"PLAYEN":670},"total":4287},{"nama":"RATIH SAFITRI SULISTYOWATI, S.M.","no":2,"suara":{"WONOSARI":709,"PLAYEN":3109},"total":3818},{"nama":"ANGGIA MURNI, S.P.","no":3,"suara":{"WONOSARI":201,"PLAYEN":119},"total":320},{"nama":"HARDI SANTOSA","no":4,"suara":{"WONOSARI":161,"PLAYEN":59},"total":220},{"nama":"DEMARA AMBARINEKSA","no":5,"suara":{"WONOSARI":2378,"PLAYEN":335},"total":2713},{"nama":"SITI AMELIA, S.Pd.","no":6,"suara":{"WONOSARI":91,"PLAYEN":28},"total":119},{"nama":"JESSICA TRIHASTIWI","no":7,"suara":{"WONOSARI":133,"PLAYEN":40},"total":173},{"nama":"LILIK DWI SETYANINGRUM","no":8,"suara":{"WONOSARI":28,"PLAYEN":8},"total":36},{"nama":"ROBERTO SIMARMATA","no":9,"suara":{"WONOSARI":51,"PLAYEN":22},"total":73}],"GOLKAR":[{"nama":"HERI NUGROHO, S.S.","no":1,"suara":{"WONOSARI":7397,"PLAYEN":1521},"total":8918},{"nama":"IMAN MUCHAMAD PRIYANTARA","no":2,"suara":{"WONOSARI":815,"PLAYEN":152},"total":967},{"nama":"BANIK ANINDA","no":3,"suara":{"WONOSARI":33,"PLAYEN":24},"total":57},{"nama":"AGUNG WAHYUDI","no":4,"suara":{"WONOSARI":87,"PLAYEN":27},"total":114},{"nama":"ISMIYATI","no":5,"suara":{"WONOSARI":57,"PLAYEN":15},"total":72},{"nama":"ADIMURTI TORA DHANWANTARA, S.T.","no":6,"suara":{"WONOSARI":115,"PLAYEN":24},"total":139},{"nama":"HERMAN DWIONO","no":7,"suara":{"WONOSARI":18,"PLAYEN":6},"total":24},{"nama":"SULISTIANI, S.Pd.I.","no":8,"suara":{"WONOSARI":28,"PLAYEN":21},"total":49},{"nama":"SUJOKO","no":9,"suara":{"WONOSARI":195,"PLAYEN":227},"total":422}],"NASDEM":[{"nama":"RIAN EKO WIBOWO, S.I.P.","no":1,"suara":{"WONOSARI":6671,"PLAYEN":3367},"total":10038},{"nama":"RITWAN BUDI SANTOSO","no":2,"suara":{"WONOSARI":128,"PLAYEN":45},"total":173},{"nama":"NOVIANA PRIMA KUNTARI, S.Psi.","no":3,"suara":{"WONOSARI":190,"PLAYEN":34},"total":224},{"nama":"SULISTIYO","no":4,"suara":{"WONOSARI":60,"PLAYEN":15},"total":75},{"nama":"TITA RIZQI ALIEFA","no":5,"suara":{"WONOSARI":83,"PLAYEN":20},"total":103},{"nama":"DULLAH DRIYONO","no":6,"suara":{"WONOSARI":7,"PLAYEN":13},"total":20},{"nama":"LINA UTAMININGSIH","no":7,"suara":{"WONOSARI":8,"PLAYEN":4},"total":12},{"nama":"KRISTAKNO","no":8,"suara":{"WONOSARI":1,"PLAYEN":7},"total":8},{"nama":"SUBARDI HARI SANTOSO","no":9,"suara":{"WONOSARI":36,"PLAYEN":15},"total":51}],"PKS":[{"nama":"WIDIYARTO","no":1,"suara":{"WONOSARI":1277,"PLAYEN":197},"total":1474},{"nama":"WIDODO","no":2,"suara":{"WONOSARI":438,"PLAYEN":118},"total":556},{"nama":"ENDANG WIJAYANTI, S.Sos.","no":3,"suara":{"WONOSARI":441,"PLAYEN":59},"total":500},{"nama":"MUJIYANA","no":4,"suara":{"WONOSARI":874,"PLAYEN":160},"total":1034},{"nama":"HERMANTO","no":5,"suara":{"WONOSARI":72,"PLAYEN":370},"total":442},{"nama":"DWI WAHYUNI","no":6,"suara":{"WONOSARI":53,"PLAYEN":16},"total":69},{"nama":"TUMARI","no":7,"suara":{"WONOSARI":31,"PLAYEN":284},"total":315},{"nama":"TRI NURUL ARIFIN","no":8,"suara":{"WONOSARI":84,"PLAYEN":63},"total":147},{"nama":"ALDEA MULIA SINAI","no":9,"suara":{"WONOSARI":21,"PLAYEN":58},"total":79}],"PAN":[{"nama":"Drs. H. SUPRIYADI","no":1,"suara":{"WONOSARI":4071,"PLAYEN":1464},"total":5535},{"nama":"drh. M. SATMIWINARTO","no":2,"suara":{"WONOSARI":163,"PLAYEN":617},"total":780},{"nama":"TIPUK RUBIYATUN","no":3,"suara":{"WONOSARI":46,"PLAYEN":33},"total":79},{"nama":"RIDHO BAGUS SAPUTRO","no":4,"suara":{"WONOSARI":46,"PLAYEN":49},"total":95},{"nama":"ENDANG MURYANINGSIH","no":5,"suara":{"WONOSARI":104,"PLAYEN":13},"total":117},{"nama":"DEBY MEGASARI WAHYU HARYANTI, S.E.","no":6,"suara":{"WONOSARI":35,"PLAYEN":110},"total":145},{"nama":"EKO WARDONO","no":7,"suara":{"WONOSARI":34,"PLAYEN":19},"total":53},{"nama":"MUHAMMAD AMIN ABDULLAH","no":8,"suara":{"WONOSARI":15,"PLAYEN":49},"total":64},{"nama":"MAHANESHVARA DHAVINTA HAFSHAHNA","no":9,"suara":{"WONOSARI":21,"PLAYEN":6},"total":27}],"DEMOKRAT":[{"nama":"SUPRIYANI ASTUTI","no":1,"suara":{"WONOSARI":465,"PLAYEN":3863},"total":4328},{"nama":"FENDIKA YANUAR RIFAI","no":2,"suara":{"WONOSARI":28,"PLAYEN":50},"total":78},{"nama":"DADANG ISKANDAR","no":3,"suara":{"WONOSARI":111,"PLAYEN":263},"total":374},{"nama":"BAMBANG WAHYU NUGROHO","no":4,"suara":{"WONOSARI":35,"PLAYEN":51},"total":86},{"nama":"SUMARSIH","no":5,"suara":{"WONOSARI":32,"PLAYEN":11},"total":43},{"nama":"MUHAMAD FIRDAUS IBNU PAMUNGKAS","no":6,"suara":{"WONOSARI":18,"PLAYEN":16},"total":34},{"nama":"DESIANA ANGGUN PERTIWI","no":7,"suara":{"WONOSARI":20,"PLAYEN":15},"total":35},{"nama":"ADESTI ANGGUN WIGUNA","no":8,"suara":{"WONOSARI":14,"PLAYEN":19},"total":33}]},"2":{"PKB":[{"nama":"LUTHFI AFIF AZZAENURI","no":1,"suara":{"NGLIPAR":513,"PATUK":810,"NGAWEN":256,"GEDANGSARI":581},"total":2160},{"nama":"EDI SUTRISNO","no":2,"suara":{"NGLIPAR":85,"PATUK":49,"NGAWEN":24,"GEDANGSARI":644},"total":802},{"nama":"SITI RAKHMI","no":3,"suara":{"NGLIPAR":20,"PATUK":122,"NGAWEN":24,"GEDANGSARI":29},"total":195},{"nama":"ROHAN ZAMZAM MADANI, S.Pd.","no":4,"suara":{"NGLIPAR":15,"PATUK":29,"NGAWEN":6,"GEDANGSARI":11},"total":61},{"nama":"QONITA ATIFAH AZMI, S.Ak.","no":5,"suara":{"NGLIPAR":18,"PATUK":6,"NGAWEN":11,"GEDANGSARI":11},"total":46},{"nama":"NURUL JANNATI 'ALIYAH","no":6,"suara":{"NGLIPAR":4,"PATUK":8,"NGAWEN":2,"GEDANGSARI":6},"total":20},{"nama":"MUJAB ALI","no":7,"suara":{"NGLIPAR":11,"PATUK":6,"NGAWEN":1,"GEDANGSARI":3},"total":21},{"nama":"KRISMO NIKASARI","no":8,"suara":{"NGLIPAR":1,"PATUK":12,"NGAWEN":2,"GEDANGSARI":1},"total":16}],"GERINDRA":[{"nama":"ANGGA SANDY FARISMA","no":1,"suara":{"NGLIPAR":670,"PATUK":218,"NGAWEN":4592,"GEDANGSARI":157},"total":5637},{"nama":"MIKSAN, S.H.","no":2,"suara":{"NGLIPAR":132,"PATUK":229,"NGAWEN":132,"GEDANGSARI":114},"total":607},{"nama":"SITI AMINATUS SHOLIHAH, S.Pd.I","no":3,"suara":{"NGLIPAR":29,"PATUK":126,"NGAWEN":48,"GEDANGSARI":37},"total":240},{"nama":"EPENDI HIDAYAT TULOH","no":4,"suara":{"NGLIPAR":15,"PATUK":38,"NGAWEN":32,"GEDANGSARI":15},"total":100},{"nama":"ARIF FAJAR HANANTA, S.Pd.","no":5,"suara":{"NGLIPAR":125,"PATUK":39,"NGAWEN":16,"GEDANGSARI":26},"total":206},{"nama":"SURATINAH","no":6,"suara":{"NGLIPAR":109,"PATUK":20,"NGAWEN":11,"GEDANGSARI":6},"total":146},{"nama":"WINARSIH","no":7,"suara":{"NGLIPAR":3,"PATUK":11,"NGAWEN":4,"GEDANGSARI":6},"total":24},{"nama":"SULISTYAWAN, S.Pd.I","no":8,"suara":{"NGLIPAR":12,"PATUK":1103,"NGAWEN":3,"GEDANGSARI":6},"total":1124}],"PDIP":[{"nama":"SUKARDI","no":1,"suara":{"NGLIPAR":192,"PATUK":121,"NGAWEN":3431,"GEDANGSARI":188},"total":3932},{"nama":"MARSUBRATA, S.I.P.","no":2,"suara":{"NGLIPAR":35,"PATUK":155,"NGAWEN":26,"GEDANGSARI":2853},"total":3069},{"nama":"MEGA NUSANTARA WATI PA, S.M.","no":3,"suara":{"NGLIPAR":277,"PATUK":3822,"NGAWEN":79,"GEDANGSARI":137},"total":4315},{"nama":"EKO BUDIYANTO, S.E.","no":4,"suara":{"NGLIPAR":196,"PATUK":83,"NGAWEN":43,"GEDANGSARI":39},"total":361},{"nama":"AGUS RIYADI","no":5,"suara":{"NGLIPAR":19,"PATUK":51,"NGAWEN":17,"GEDANGSARI":21},"total":108},{"nama":"ANIK RAHAYU","no":6,"suara":{"NGLIPAR":6,"PATUK":31,"NGAWEN":77,"GEDANGSARI":17},"total":131},{"nama":"SUWARDI","no":7,"suara":{"NGLIPAR":6,"PATUK":8,"NGAWEN":11,"GEDANGSARI":10},"total":35},{"nama":"WULAN AYU WARDANI","no":8,"suara":{"NGLIPAR":3,"PATUK":31,"NGAWEN":3,"GEDANGSARI":11},"total":48}],"GOLKAR":[{"nama":"SARJANA, S.E.","no":1,"suara":{"NGLIPAR":2943,"PATUK":234,"NGAWEN":46,"GEDANGSARI":583},"total":3806},{"nama":"BOWO SUTRISNO","no":2,"suara":{"NGLIPAR":3919,"PATUK":86,"NGAWEN":1015,"GEDANGSARI":206},"total":5226},{"nama":"SISWARI PUDYASTUTI, S.Pd.","no":3,"suara":{"NGLIPAR":28,"PATUK":23,"NGAWEN":16,"GEDANGSARI":11},"total":78},{"nama":"WAHYUNI","no":4,"suara":{"NGLIPAR":22,"PATUK":20,"NGAWEN":8,"GEDANGSARI":9},"total":59},{"nama":"HARI GUSTANTA","no":5,"suara":{"NGLIPAR":10,"PATUK":98,"NGAWEN":1,"GEDANGSARI":7},"total":116},{"nama":"MURTINI","no":6,"suara":{"NGLIPAR":6,"PATUK":7,"NGAWEN":3,"GEDANGSARI":5},"total":21},{"nama":"SARDI","no":7,"suara":{"NGLIPAR":3,"PATUK":4,"NGAWEN":3,"GEDANGSARI":5},"total":15},{"nama":"SRI SUGIYANTI","no":8,"suara":{"NGLIPAR":9,"PATUK":9,"NGAWEN":8,"GEDANGSARI":41},"total":67}],"NASDEM":[{"nama":"PORWADI","no":1,"suara":{"NGLIPAR":157,"PATUK":330,"NGAWEN":297,"GEDANGSARI":4947},"total":5731},{"nama":"Hj. SUBARNI BUDHI KASIH, S.S.","no":2,"suara":{"NGLIPAR":85,"PATUK":1011,"NGAWEN":223,"GEDANGSARI":2558},"total":3877},{"nama":"SIGIT SURYANTO","no":3,"suara":{"NGLIPAR":84,"PATUK":60,"NGAWEN":3048,"GEDANGSARI":185},"total":3377},{"nama":"HINDRATMANTA ISWAHYANA","no":4,"suara":{"NGLIPAR":10,"PATUK":1397,"NGAWEN":16,"GEDANGSARI":31},"total":1454},{"nama":"MUJIYONO","no":5,"suara":{"NGLIPAR":3560,"PATUK":322,"NGAWEN":298,"GEDANGSARI":1213},"total":5393},{"nama":"ENI KUSWANTI","no":6,"suara":{"NGLIPAR":4,"PATUK":15,"NGAWEN":3,"GEDANGSARI":10},"total":32},{"nama":"DIAN PRIHANI","no":7,"suara":{"NGLIPAR":3,"PATUK":11,"NGAWEN":3,"GEDANGSARI":3},"total":20},{"nama":"Drs. SADJIDO","no":8,"suara":{"NGLIPAR":3,"PATUK":3577,"NGAWEN":9,"GEDANGSARI":18},"total":3607}],"PKS":[{"nama":"UMDATUL QORI'AH, S.E.I.","no":1,"suara":{"NGLIPAR":1163,"PATUK":190,"NGAWEN":259,"GEDANGSARI":112},"total":1724},{"nama":"MARYATI","no":2,"suara":{"NGLIPAR":131,"PATUK":1410,"NGAWEN":321,"GEDANGSARI":368},"total":2230},{"nama":"DEDI SUDARWANTO, S.Kom.","no":3,"suara":{"NGLIPAR":1380,"PATUK":69,"NGAWEN":184,"GEDANGSARI":36},"total":1669},{"nama":"SULISTRIYANTO","no":4,"suara":{"NGLIPAR":23,"PATUK":32,"NGAWEN":15,"GEDANGSARI":930},"total":1000},{"nama":"SUBALI","no":5,"suara":{"NGLIPAR":4,"PATUK":423,"NGAWEN":3,"GEDANGSARI":8},"total":438},{"nama":"EVI SAFITRI","no":6,"suara":{"NGLIPAR":4,"PATUK":27,"NGAWEN":6,"GEDANGSARI":217},"total":254},{"nama":"NGATINO","no":7,"suara":{"NGLIPAR":0,"PATUK":3,"NGAWEN":103,"GEDANGSARI":4},"total":110},{"nama":"KUNTO SAMBODO, A.Md.","no":8,"suara":{"NGLIPAR":29,"PATUK":43,"NGAWEN":318,"GEDANGSARI":29},"total":419}],"PAN":[{"nama":"SUHARJO, S.E.","no":1,"suara":{"NGLIPAR":337,"PATUK":419,"NGAWEN":74,"GEDANGSARI":4035},"total":4865},{"nama":"SURAWAN PRIHATNOLO KUSUMO ATMOJO, S.Pd.","no":2,"suara":{"NGLIPAR":29,"PATUK":89,"NGAWEN":4,"GEDANGSARI":49},"total":171},{"nama":"SRI WINARSIH, S.Pd.AUD","no":3,"suara":{"NGLIPAR":26,"PATUK":17,"NGAWEN":18,"GEDANGSARI":18},"total":79},{"nama":"SUKIYO","no":4,"suara":{"NGLIPAR":3,"PATUK":14,"NGAWEN":5,"GEDANGSARI":17},"total":39},{"nama":"RAHMAD KURNIAWAN","no":5,"suara":{"NGLIPAR":13,"PATUK":5,"NGAWEN":0,"GEDANGSARI":6},"total":24},{"nama":"ALFIANA AZIZA","no":6,"suara":{"NGLIPAR":7,"PATUK":17,"NGAWEN":1,"GEDANGSARI":4},"total":29},{"nama":"TITIK AMIYATI","no":7,"suara":{"NGLIPAR":3,"PATUK":11,"NGAWEN":0,"GEDANGSARI":2},"total":16},{"nama":"WIDAYAT","no":8,"suara":{"NGLIPAR":115,"PATUK":13,"NGAWEN":1,"GEDANGSARI":5},"total":134}],"DEMOKRAT":[{"nama":"EKO RUSTANTO","no":1,"suara":{"NGLIPAR":873,"PATUK":547,"NGAWEN":2437,"GEDANGSARI":50},"total":3907},{"nama":"PURWANTA","no":2,"suara":{"NGLIPAR":9,"PATUK":59,"NGAWEN":21,"GEDANGSARI":34},"total":123},{"nama":"IMASTUTI NISVIANI","no":3,"suara":{"NGLIPAR":4,"PATUK":210,"NGAWEN":8,"GEDANGSARI":10},"total":232},{"nama":"BONA FASIUS AGUNG KRISTIANTO","no":4,"suara":{"NGLIPAR":14,"PATUK":15,"NGAWEN":9,"GEDANGSARI":110},"total":148},{"nama":"RADEN WIDHIRAKHMANTA","no":5,"suara":{"NGLIPAR":8,"PATUK":57,"NGAWEN":5,"GEDANGSARI":7},"total":77},{"nama":"ARRI PRIHATA WESTHI","no":6,"suara":{"NGLIPAR":7,"PATUK":6,"NGAWEN":2,"GEDANGSARI":3},"total":18},{"nama":"TEGUH ARI WIBOWO","no":7,"suara":{"NGLIPAR":1,"PATUK":14,"NGAWEN":3,"GEDANGSARI":4},"total":22},{"nama":"DEWI WIDIASTUTI","no":8,"suara":{"NGLIPAR":5,"PATUK":59,"NGAWEN":1,"GEDANGSARI":4},"total":69}]},"3":{"PKB":[{"nama":"DWI WAHYU ASMOROWATI","no":1,"suara":{"KARANGMOJO":612,"PONJONG":929,"SEMIN":3429},"total":4970},{"nama":"SUHARTINI, S.A.P.","no":2,"suara":{"KARANGMOJO":266,"PONJONG":4085,"SEMIN":81},"total":4432},{"nama":"NUNI SRI WAHYUNI","no":3,"suara":{"KARANGMOJO":80,"PONJONG":168,"SEMIN":30},"total":278},{"nama":"ROFIK WINANDAR","no":4,"suara":{"KARANGMOJO":30,"PONJONG":16,"SEMIN":36},"total":82},{"nama":"ACHMAD RAMADHANI","no":5,"suara":{"KARANGMOJO":31,"PONJONG":19,"SEMIN":33},"total":83},{"nama":"YURI FIBRI HARIYANTI","no":6,"suara":{"KARANGMOJO":21,"PONJONG":11,"SEMIN":14},"total":46},{"nama":"RESKA KUSUMAWATI","no":7,"suara":{"KARANGMOJO":7,"PONJONG":4,"SEMIN":4},"total":15},{"nama":"CAHYO ASNANTO","no":8,"suara":{"KARANGMOJO":15,"PONJONG":9,"SEMIN":7},"total":31},{"nama":"RIYANTI","no":9,"suara":{"KARANGMOJO":3,"PONJONG":4,"SEMIN":7},"total":14},{"nama":"WARSONO HADI MULYONO, S.Psi.","no":10,"suara":{"KARANGMOJO":1392,"PONJONG":62,"SEMIN":21},"total":1475}],"GERINDRA":[{"nama":"ECKWAN MULYANA, S.E.","no":1,"suara":{"KARANGMOJO":710,"PONJONG":165,"SEMIN":7839},"total":8714},{"nama":"GIYONO","no":2,"suara":{"KARANGMOJO":872,"PONJONG":102,"SEMIN":137},"total":1111},{"nama":"YULIASIH DWI MARTINI","no":3,"suara":{"KARANGMOJO":41,"PONJONG":31,"SEMIN":42},"total":114},{"nama":"ANITA DWI TRISWANDARI, S.Pd.T.","no":4,"suara":{"KARANGMOJO":97,"PONJONG":40,"SEMIN":41},"total":178},{"nama":"EDI PURWANTA, S.E.","no":5,"suara":{"KARANGMOJO":412,"PONJONG":27,"SEMIN":36},"total":475},{"nama":"MELATI PINARING GUSTI","no":6,"suara":{"KARANGMOJO":32,"PONJONG":39,"SEMIN":19},"total":90},{"nama":"DANIS LATIFAH","no":7,"suara":{"KARANGMOJO":15,"PONJONG":8,"SEMIN":4},"total":27},{"nama":"NYO DWI PRIYANTO","no":8,"suara":{"KARANGMOJO":22,"PONJONG":26,"SEMIN":29},"total":77},{"nama":"SUJARWADI","no":9,"suara":{"KARANGMOJO":192,"PONJONG":5,"SEMIN":5},"total":202},{"nama":"WAHYU EDI NUGROHO","no":10,"suara":{"KARANGMOJO":57,"PONJONG":28,"SEMIN":25},"total":110}],"PDIP":[{"nama":"ENDAH SUBEKTI KUNTARININGSIH, S.E.","no":1,"suara":{"KARANGMOJO":1556,"PONJONG":2846,"SEMIN":153},"total":4555},{"nama":"UNTUNG ARDIYANTO, S.A.P.","no":2,"suara":{"KARANGMOJO":117,"PONJONG":274,"SEMIN":5878},"total":6269},{"nama":"AGUS MURWANTO","no":3,"suara":{"KARANGMOJO":182,"PONJONG":135,"SEMIN":104},"total":421},{"nama":"LASARUS ARINTOKO, S.Pt.","no":4,"suara":{"KARANGMOJO":1051,"PONJONG":2893,"SEMIN":823},"total":4767},{"nama":"WANDA ALIS RISKIANI","no":5,"suara":{"KARANGMOJO":67,"PONJONG":86,"SEMIN":19},"total":172},{"nama":"EMANUEL APRIYANTO PURNAWIJAYA","no":6,"suara":{"KARANGMOJO":50,"PONJONG":859,"SEMIN":26},"total":935},{"nama":"INDUN KRISTINA","no":7,"suara":{"KARANGMOJO":17,"PONJONG":19,"SEMIN":4},"total":40},{"nama":"DWI HARYATI","no":8,"suara":{"KARANGMOJO":9,"PONJONG":16,"SEMIN":12},"total":37},{"nama":"PUJI PRASETYO","no":9,"suara":{"KARANGMOJO":16,"PONJONG":7,"SEMIN":3},"total":26},{"nama":"ISNAINE TULUS AMINUDIN, S.P.","no":10,"suara":{"KARANGMOJO":22,"PONJONG":7,"SEMIN":7},"total":36}],"GOLKAR":[{"nama":"GUNAWAN, S.E.","no":1,"suara":{"KARANGMOJO":1725,"PONJONG":628,"SEMIN":6366},"total":8719},{"nama":"SINGGIH MURDIANTO, S.I.P., S.Pd.","no":2,"suara":{"KARANGMOJO":539,"PONJONG":1946,"SEMIN":94},"total":2579},{"nama":"LIANAWATI","no":3,"suara":{"KARANGMOJO":37,"PONJONG":46,"SEMIN":23},"total":106},{"nama":"SUPRIYONO","no":4,"suara":{"KARANGMOJO":59,"PONJONG":272,"SEMIN":35},"total":366},{"nama":"ANDREAS LIRIAN FERIYANTO","no":5,"suara":{"KARANGMOJO":18,"PONJONG":25,"SEMIN":31},"total":74},{"nama":"NAYA NADIYA PUTRI PURYATI","no":6,"suara":{"KARANGMOJO":8,"PONJONG":10,"SEMIN":3},"total":21},{"nama":"AHMAD FAHRUDIN","no":7,"suara":{"KARANGMOJO":9,"PONJONG":16,"SEMIN":3},"total":28},{"nama":"NURFAIZI SURYANSAH","no":8,"suara":{"KARANGMOJO":37,"PONJONG":98,"SEMIN":9},"total":144},{"nama":"UMI KALSUM","no":9,"suara":{"KARANGMOJO":30,"PONJONG":30,"SEMIN":2},"total":62},{"nama":"SUBARI","no":10,"suara":{"KARANGMOJO":14,"PONJONG":15,"SEMIN":6},"total":35}],"NASDEM":[{"nama":"UMIYATI, S.E.","no":1,"suara":{"KARANGMOJO":1536,"PONJONG":1495,"SEMIN":42},"total":3073},{"nama":"SILVIA MEGA HARMINANDA PUTRI, S.M.","no":2,"suara":{"KARANGMOJO":2569,"PONJONG":2798,"SEMIN":572},"total":5939},{"nama":"ARI PRABOWO","no":3,"suara":{"KARANGMOJO":4876,"PONJONG":318,"SEMIN":157},"total":5351},{"nama":"SUKINO","no":4,"suara":{"KARANGMOJO":30,"PONJONG":95,"SEMIN":8},"total":133},{"nama":"CHRISTINA ARI RETNANINGSIH","no":5,"suara":{"KARANGMOJO":180,"PONJONG":126,"SEMIN":467},"total":773},{"nama":"KARDIYONO","no":6,"suara":{"KARANGMOJO":6,"PONJONG":11,"SEMIN":2},"total":19},{"nama":"PALIYO, S.Pd.SD.","no":7,"suara":{"KARANGMOJO":5,"PONJONG":3,"SEMIN":188},"total":196},{"nama":"EDI SUMANTO","no":8,"suara":{"KARANGMOJO":21,"PONJONG":37,"SEMIN":2},"total":60},{"nama":"LINA SENTIA NURNADIA","no":9,"suara":{"KARANGMOJO":7,"PONJONG":3,"SEMIN":0},"total":10},{"nama":"S. SUYATNO","no":10,"suara":{"KARANGMOJO":8,"PONJONG":560,"SEMIN":6},"total":574}],"PKS":[{"nama":"ANANG SUTRISNO","no":1,"suara":{"KARANGMOJO":336,"PONJONG":1460,"SEMIN":154},"total":1950},{"nama":"WAHYU SUHARJO","no":2,"suara":{"KARANGMOJO":137,"PONJONG":197,"SEMIN":3395},"total":3729},{"nama":"INDARIYAH, S.E.","no":3,"suara":{"KARANGMOJO":33,"PONJONG":371,"SEMIN":26},"total":430},{"nama":"SULARNO","no":4,"suara":{"KARANGMOJO":386,"PONJONG":11,"SEMIN":22},"total":419},{"nama":"EKO HARYANTO","no":5,"suara":{"KARANGMOJO":15,"PONJONG":9,"SEMIN":24},"total":48},{"nama":"ENI RUBIYANTI","no":6,"suara":{"KARANGMOJO":5,"PONJONG":74,"SEMIN":21},"total":100},{"nama":"IRMAN MUHAMAD SAID","no":7,"suara":{"KARANGMOJO":42,"PONJONG":80,"SEMIN":10},"total":132},{"nama":"BAYU PANTORO","no":8,"suara":{"KARANGMOJO":308,"PONJONG":19,"SEMIN":24},"total":351},{"nama":"TURIFAH","no":9,"suara":{"KARANGMOJO":61,"PONJONG":22,"SEMIN":1},"total":84},{"nama":"SRI RAHAYU","no":10,"suara":{"KARANGMOJO":9,"PONJONG":2,"SEMIN":8},"total":19}],"PAN":[{"nama":"SUGENG NURMANTO, S.H., M.M.","no":1,"suara":{"KARANGMOJO":4921,"PONJONG":161,"SEMIN":91},"total":5173},{"nama":"FIKY CAHYA PRASETYA, S.H.","no":2,"suara":{"KARANGMOJO":313,"PONJONG":2399,"SEMIN":104},"total":2816},{"nama":"SUYATININGSIH","no":3,"suara":{"KARANGMOJO":105,"PONJONG":28,"SEMIN":3},"total":136},{"nama":"WILLA LUTFI KHOLBIYUL HUSNA, S.Pd.","no":4,"suara":{"KARANGMOJO":1452,"PONJONG":95,"SEMIN":48},"total":1595},{"nama":"SETYO UNTORO","no":5,"suara":{"KARANGMOJO":25,"PONJONG":12,"SEMIN":3},"total":40},{"nama":"ANGGITA RATNA ANJANI","no":6,"suara":{"KARANGMOJO":12,"PONJONG":11,"SEMIN":4},"total":27},{"nama":"ADITYA YOPI DARWANTO, A.Md.T.","no":7,"suara":{"KARANGMOJO":12,"PONJONG":9,"SEMIN":104},"total":125},{"nama":"MAHARDIKA RARAS KUSUMA","no":8,"suara":{"KARANGMOJO":8,"PONJONG":7,"SEMIN":2},"total":17},{"nama":"SUGIYANTO","no":9,"suara":{"KARANGMOJO":7,"PONJONG":12,"SEMIN":15},"total":34},{"nama":"Drs. SUPARTONO, M.Si.","no":10,"suara":{"KARANGMOJO":388,"PONJONG":1514,"SEMIN":167},"total":2069}]},"4":{"PKB":[{"nama":"SUWIGNYO","no":1,"suara":{"TEPUS":144,"SEMANU":690,"RONGKOP":4104,"GIRISUBO":2052},"total":6990},{"nama":"IBNU SUGENG RIYANTO","no":2,"suara":{"TEPUS":51,"SEMANU":2844,"RONGKOP":244,"GIRISUBO":422},"total":3561},{"nama":"SUNARTI","no":3,"suara":{"TEPUS":16,"SEMANU":58,"RONGKOP":22,"GIRISUBO":22},"total":118},{"nama":"WAHYU REZA TRIUTOMO, S.M.","no":4,"suara":{"TEPUS":38,"SEMANU":51,"RONGKOP":18,"GIRISUBO":19},"total":126},{"nama":"BAMBANG HERI SANTOSA","no":5,"suara":{"TEPUS":47,"SEMANU":43,"RONGKOP":22,"GIRISUBO":43},"total":155},{"nama":"SUNTARI EKAWATI","no":6,"suara":{"TEPUS":5,"SEMANU":12,"RONGKOP":1,"GIRISUBO":6},"total":24},{"nama":"SUTRIMAN","no":7,"suara":{"TEPUS":3,"SEMANU":1,"RONGKOP":3,"GIRISUBO":17},"total":24},{"nama":"META ROHANA","no":8,"suara":{"TEPUS":12,"SEMANU":9,"RONGKOP":19,"GIRISUBO":4},"total":44},{"nama":"HARI BUDI SANTOSO","no":9,"suara":{"TEPUS":2417,"SEMANU":48,"RONGKOP":7,"GIRISUBO":10},"total":2482}],"GERINDRA":[{"nama":"MARYANTA, A.Md.","no":1,"suara":{"TEPUS":763,"SEMANU":3348,"RONGKOP":271,"GIRISUBO":97},"total":4479},{"nama":"SUMARI","no":2,"suara":{"TEPUS":43,"SEMANU":146,"RONGKOP":43,"GIRISUBO":127},"total":359},{"nama":"ETIK RAHMAWATI, S.Pd.","no":3,"suara":{"TEPUS":43,"SEMANU":96,"RONGKOP":27,"GIRISUBO":32},"total":198},{"nama":"SUGIYONO","no":4,"suara":{"TEPUS":31,"SEMANU":69,"RONGKOP":19,"GIRISUBO":25},"total":144},{"nama":"RUJIMANTO","no":5,"suara":{"TEPUS":116,"SEMANU":28,"RONGKOP":7,"GIRISUBO":21},"total":172},{"nama":"CECELLIA DWI OKTA RISKA PUTRI","no":6,"suara":{"TEPUS":12,"SEMANU":66,"RONGKOP":13,"GIRISUBO":11},"total":102},{"nama":"NANANG INDRIA LISMAWAN","no":7,"suara":{"TEPUS":6,"SEMANU":35,"RONGKOP":2,"GIRISUBO":3},"total":46},{"nama":"ENDAH ASTUTI","no":8,"suara":{"TEPUS":10,"SEMANU":29,"RONGKOP":13,"GIRISUBO":9},"total":61},{"nama":"ANDRIKA BAYU KUNTA","no":9,"suara":{"TEPUS":13,"SEMANU":20,"RONGKOP":3,"GIRISUBO":1},"total":37}],"PDIP":[{"nama":"URIP SARWANI","no":1,"suara":{"TEPUS":2621,"SEMANU":410,"RONGKOP":830,"GIRISUBO":356},"total":4217},{"nama":"AGUS JOKO KRISWANTO","no":2,"suara":{"TEPUS":87,"SEMANU":4180,"RONGKOP":80,"GIRISUBO":33},"total":4380},{"nama":"ELSADDAI ANGGORO PUTRO, A.Md.","no":3,"suara":{"TEPUS":71,"SEMANU":2875,"RONGKOP":329,"GIRISUBO":21},"total":3296},{"nama":"SIGIT SUBARNO, S.A.P.","no":4,"suara":{"TEPUS":5599,"SEMANU":116,"RONGKOP":20,"GIRISUBO":44},"total":5779},{"nama":"MARSITI","no":5,"suara":{"TEPUS":89,"SEMANU":303,"RONGKOP":217,"GIRISUBO":2968},"total":3577},{"nama":"ELIA MURTI YUWANA, S.Si.","no":6,"suara":{"TEPUS":17,"SEMANU":35,"RONGKOP":14,"GIRISUBO":15},"total":81},{"nama":"NANIK WIDIYANTI","no":7,"suara":{"TEPUS":19,"SEMANU":44,"RONGKOP":18,"GIRISUBO":8},"total":89},{"nama":"ANI WIDIASTUTI","no":8,"suara":{"TEPUS":15,"SEMANU":26,"RONGKOP":3,"GIRISUBO":12},"total":56},{"nama":"FESTIAN MUHAMMAD IRSAN","no":9,"suara":{"TEPUS":23,"SEMANU":16,"RONGKOP":4,"GIRISUBO":6},"total":49}],"GOLKAR":[{"nama":"JUMIRAN, S.E.","no":1,"suara":{"TEPUS":93,"SEMANU":243,"RONGKOP":2239,"GIRISUBO":1281},"total":3856},{"nama":"SURO TRIWIBOWO, S.Pd., M.Pd.","no":2,"suara":{"TEPUS":168,"SEMANU":428,"RONGKOP":1065,"GIRISUBO":197},"total":1858},{"nama":"ENDANG TRI SUHARTININGSIH","no":3,"suara":{"TEPUS":21,"SEMANU":111,"RONGKOP":18,"GIRISUBO":19},"total":169},{"nama":"WASIRIN","no":4,"suara":{"TEPUS":49,"SEMANU":48,"RONGKOP":21,"GIRISUBO":27},"total":145},{"nama":"SUMAWAN","no":5,"suara":{"TEPUS":11,"SEMANU":14,"RONGKOP":6,"GIRISUBO":3},"total":34},{"nama":"DINA SUPRIATI","no":6,"suara":{"TEPUS":8,"SEMANU":20,"RONGKOP":3,"GIRISUBO":7},"total":38},{"nama":"SETYO BUDI","no":7,"suara":{"TEPUS":9,"SEMANU":9,"RONGKOP":3,"GIRISUBO":4},"total":25},{"nama":"YUNIK PUJI ASTUTI","no":8,"suara":{"TEPUS":17,"SEMANU":24,"RONGKOP":6,"GIRISUBO":8},"total":55},{"nama":"ANTI KUMALA SARI, S.T.","no":9,"suara":{"TEPUS":161,"SEMANU":2921,"RONGKOP":492,"GIRISUBO":319},"total":3893}],"NASDEM":[{"nama":"HERI PURWANTO","no":1,"suara":{"TEPUS":2285,"SEMANU":1064,"RONGKOP":1566,"GIRISUBO":227},"total":5142},{"nama":"ACHMAD SURAYA, S.E.","no":2,"suara":{"TEPUS":113,"SEMANU":143,"RONGKOP":1363,"GIRISUBO":1213},"total":2832},{"nama":"ETIK MARWATI","no":3,"suara":{"TEPUS":4,"SEMANU":13,"RONGKOP":14,"GIRISUBO":20},"total":51},{"nama":"RUKAMTA","no":4,"suara":{"TEPUS":10,"SEMANU":312,"RONGKOP":10,"GIRISUBO":88},"total":420},{"nama":"Drs. SUPRIHADI, M.M.Pd.","no":5,"suara":{"TEPUS":11,"SEMANU":83,"RONGKOP":85,"GIRISUBO":1317},"total":1496},{"nama":"MUJILAH","no":6,"suara":{"TEPUS":0,"SEMANU":2,"RONGKOP":1,"GIRISUBO":1},"total":4},{"nama":"ISMADI","no":7,"suara":{"TEPUS":1,"SEMANU":2,"RONGKOP":3,"GIRISUBO":1},"total":7},{"nama":"ANJAR DWI WAHYUNI","no":8,"suara":{"TEPUS":1,"SEMANU":5,"RONGKOP":4,"GIRISUBO":5},"total":15},{"nama":"SUPARDI, S.P.","no":9,"suara":{"TEPUS":37,"SEMANU":1,"RONGKOP":6,"GIRISUBO":28},"total":72}],"PKS":[{"nama":"HUDI SUTAMTO","no":1,"suara":{"TEPUS":1620,"SEMANU":191,"RONGKOP":154,"GIRISUBO":50},"total":2015},{"nama":"SULARDI","no":2,"suara":{"TEPUS":39,"SEMANU":73,"RONGKOP":281,"GIRISUBO":16},"total":409},{"nama":"ENI FERIYANTI","no":3,"suara":{"TEPUS":45,"SEMANU":50,"RONGKOP":8,"GIRISUBO":10},"total":113},{"nama":"SUJAKA","no":4,"suara":{"TEPUS":48,"SEMANU":3415,"RONGKOP":28,"GIRISUBO":10},"total":3501},{"nama":"SUJARWA","no":5,"suara":{"TEPUS":5,"SEMANU":68,"RONGKOP":14,"GIRISUBO":62},"total":149},{"nama":"MUSIATI","no":6,"suara":{"TEPUS":4,"SEMANU":87,"RONGKOP":4,"GIRISUBO":1},"total":96},{"nama":"DWI NUGROHO","no":7,"suara":{"TEPUS":45,"SEMANU":10,"RONGKOP":5,"GIRISUBO":0},"total":60},{"nama":"SULASMI","no":8,"suara":{"TEPUS":10,"SEMANU":11,"RONGKOP":54,"GIRISUBO":6},"total":81},{"nama":"SUKARNO","no":9,"suara":{"TEPUS":7,"SEMANU":5,"RONGKOP":64,"GIRISUBO":1},"total":77}],"PAN":[{"nama":"WIWIK WIDIASTUTI, S.E., M.M.","no":1,"suara":{"TEPUS":604,"SEMANU":5677,"RONGKOP":365,"GIRISUBO":242},"total":6888},{"nama":"BAMBANG SUPRIYANTO, A.Md.Kep.","no":2,"suara":{"TEPUS":811,"SEMANU":782,"RONGKOP":863,"GIRISUBO":910},"total":3366},{"nama":"MARTINI","no":3,"suara":{"TEPUS":9,"SEMANU":24,"RONGKOP":19,"GIRISUBO":4},"total":56},{"nama":"SUSDIYANTA","no":4,"suara":{"TEPUS":8,"SEMANU":29,"RONGKOP":9,"GIRISUBO":2},"total":48},{"nama":"SELVI YULIANA","no":5,"suara":{"TEPUS":7,"SEMANU":17,"RONGKOP":3,"GIRISUBO":4},"total":31},{"nama":"DESY ITA WIJAYATI","no":6,"suara":{"TEPUS":2,"SEMANU":21,"RONGKOP":1,"GIRISUBO":5},"total":29},{"nama":"EKO TRIONO","no":7,"suara":{"TEPUS":5,"SEMANU":10,"RONGKOP":10,"GIRISUBO":2},"total":27},{"nama":"WIWIN INDAYANTI","no":8,"suara":{"TEPUS":12,"SEMANU":44,"RONGKOP":2,"GIRISUBO":2},"total":60},{"nama":"HERY SAPUTRO","no":9,"suara":{"TEPUS":81,"SEMANU":12,"RONGKOP":4,"GIRISUBO":1},"total":98}]},"5":{"PKB":[{"nama":"NGATIMINARTO, S.I.P.","no":1,"suara":{"SAPTOSARI":2545,"PALIYAN":202,"PANGGANG":346,"TANJUNGSARI":186,"PURWOSARI":102},"total":3381},{"nama":"SULASTINI, S.Pd.","no":2,"suara":{"SAPTOSARI":1368,"PALIYAN":1487,"PANGGANG":1577,"TANJUNGSARI":602,"PURWOSARI":460},"total":5494},{"nama":"SUJIMAN","no":3,"suara":{"SAPTOSARI":37,"PALIYAN":25,"PANGGANG":27,"TANJUNGSARI":17,"PURWOSARI":74},"total":180},{"nama":"NOVI ANDRIYANI HARIRI","no":4,"suara":{"SAPTOSARI":24,"PALIYAN":9,"PANGGANG":15,"TANJUNGSARI":12,"PURWOSARI":9},"total":69},{"nama":"WALUYO","no":5,"suara":{"SAPTOSARI":35,"PALIYAN":11,"PANGGANG":17,"TANJUNGSARI":12,"PURWOSARI":15},"total":90},{"nama":"MUHAMMAD RAYYAN RAZZAQ","no":6,"suara":{"SAPTOSARI":13,"PALIYAN":4,"PANGGANG":8,"TANJUNGSARI":5,"PURWOSARI":6},"total":36},{"nama":"MUHAMMAD RIZQI ADITYA","no":7,"suara":{"SAPTOSARI":7,"PALIYAN":3,"PANGGANG":9,"TANJUNGSARI":3,"PURWOSARI":2},"total":24},{"nama":"TUGILAH","no":8,"suara":{"SAPTOSARI":3,"PALIYAN":3,"PANGGANG":5,"TANJUNGSARI":4,"PURWOSARI":2},"total":17},{"nama":"R. MUHAMMAD ARIEF BILLAH, S.H.","no":9,"suara":{"SAPTOSARI":22,"PALIYAN":35,"PANGGANG":617,"TANJUNGSARI":42,"PURWOSARI":607},"total":1323}],"GERINDRA":[{"nama":"RIZA RAIS","no":1,"suara":{"SAPTOSARI":632,"PALIYAN":196,"PANGGANG":129,"TANJUNGSARI":2843,"PURWOSARI":76},"total":3876},{"nama":"MUSMULYADI, S. Kom., M.I.P.","no":2,"suara":{"SAPTOSARI":460,"PALIYAN":117,"PANGGANG":123,"TANJUNGSARI":125,"PURWOSARI":149},"total":974},{"nama":"SOLIKATUN ASLAMIAH, S.E.","no":3,"suara":{"SAPTOSARI":35,"PALIYAN":34,"PANGGANG":18,"TANJUNGSARI":37,"PURWOSARI":26},"total":150},{"nama":"AMANAT ICHSAN, S.A.P.","no":4,"suara":{"SAPTOSARI":106,"PALIYAN":780,"PANGGANG":185,"TANJUNGSARI":74,"PURWOSARI":32},"total":1177},{"nama":"SUWARI","no":5,"suara":{"SAPTOSARI":49,"PALIYAN":19,"PANGGANG":94,"TANJUNGSARI":17,"PURWOSARI":8},"total":187},{"nama":"ENI SUWANTI","no":6,"suara":{"SAPTOSARI":24,"PALIYAN":11,"PANGGANG":6,"TANJUNGSARI":30,"PURWOSARI":14},"total":85},{"nama":"PARTINI","no":7,"suara":{"SAPTOSARI":87,"PALIYAN":8,"PANGGANG":3,"TANJUNGSARI":6,"PURWOSARI":2},"total":106},{"nama":"KHIKI APDIAN","no":8,"suara":{"SAPTOSARI":6,"PALIYAN":3,"PANGGANG":4,"TANJUNGSARI":27,"PURWOSARI":3},"total":43},{"nama":"LAGIYO","no":9,"suara":{"SAPTOSARI":10,"PALIYAN":92,"PANGGANG":87,"TANJUNGSARI":1893,"PURWOSARI":18},"total":2100}],"PDIP":[{"nama":"TEJO ARIBOWO, S.E.","no":1,"suara":{"SAPTOSARI":137,"PALIYAN":81,"PANGGANG":3841,"TANJUNGSARI":116,"PURWOSARI":57},"total":4232},{"nama":"Dra. ENDANG SRI SUMIYARTINI, M.A.P.","no":2,"suara":{"SAPTOSARI":991,"PALIYAN":3237,"PANGGANG":101,"TANJUNGSARI":1298,"PURWOSARI":131},"total":5758},{"nama":"HERI YULIYANTO","no":3,"suara":{"SAPTOSARI":4709,"PALIYAN":211,"PANGGANG":287,"TANJUNGSARI":100,"PURWOSARI":3},"total":5310},{"nama":"SUPRIHATIN","no":4,"suara":{"SAPTOSARI":46,"PALIYAN":31,"PANGGANG":23,"TANJUNGSARI":303,"PURWOSARI":22},"total":425},{"nama":"SURTINI","no":5,"suara":{"SAPTOSARI":26,"PALIYAN":17,"PANGGANG":13,"TANJUNGSARI":38,"PURWOSARI":0},"total":94},{"nama":"SUGIYATNO","no":6,"suara":{"SAPTOSARI":0,"PALIYAN":0,"PANGGANG":0,"TANJUNGSARI":0,"PURWOSARI":4},"total":4},{"nama":"ABDULLAH IBNU MOHHOFON","no":7,"suara":{"SAPTOSARI":7,"PALIYAN":6,"PANGGANG":11,"TANJUNGSARI":9,"PURWOSARI":6},"total":39},{"nama":"LUKAS PRIYO ARINTOKO","no":8,"suara":{"SAPTOSARI":7,"PALIYAN":8,"PANGGANG":4,"TANJUNGSARI":17,"PURWOSARI":6},"total":42},{"nama":"YULIATI","no":9,"suara":{"SAPTOSARI":11,"PALIYAN":5,"PANGGANG":2,"TANJUNGSARI":12,"PURWOSARI":2},"total":32}],"GOLKAR":[{"nama":"ERY AGUSTIN S., S.E., M.M.","no":1,"suara":{"SAPTOSARI":791,"PALIYAN":1349,"PANGGANG":842,"TANJUNGSARI":499,"PURWOSARI":150},"total":3631},{"nama":"YOGI PRIHANTARA","no":2,"suara":{"SAPTOSARI":1213,"PALIYAN":1216,"PANGGANG":665,"TANJUNGSARI":192,"PURWOSARI":17},"total":3303},{"nama":"SLAMET, S.T.P.","no":3,"suara":{"SAPTOSARI":21,"PALIYAN":23,"PANGGANG":18,"TANJUNGSARI":20,"PURWOSARI":43},"total":125},{"nama":"NYOTO WAHONO","no":4,"suara":{"SAPTOSARI":22,"PALIYAN":24,"PANGGANG":22,"TANJUNGSARI":18,"PURWOSARI":31},"total":117},{"nama":"YUNITA WULANDARI","no":5,"suara":{"SAPTOSARI":29,"PALIYAN":23,"PANGGANG":10,"TANJUNGSARI":23,"PURWOSARI":11},"total":96},{"nama":"DEVI SUSANTO","no":6,"suara":{"SAPTOSARI":5,"PALIYAN":3,"PANGGANG":5,"TANJUNGSARI":5,"PURWOSARI":19},"total":37},{"nama":"RINI EKAWATI","no":7,"suara":{"SAPTOSARI":30,"PALIYAN":16,"PANGGANG":34,"TANJUNGSARI":26,"PURWOSARI":40},"total":146},{"nama":"SUGENG RIYADI","no":8,"suara":{"SAPTOSARI":17,"PALIYAN":12,"PANGGANG":6,"TANJUNGSARI":8,"PURWOSARI":2},"total":45},{"nama":"ANITA SETYAWATI","no":9,"suara":{"SAPTOSARI":3,"PALIYAN":3,"PANGGANG":2,"TANJUNGSARI":5,"PURWOSARI":4},"total":17}],"NASDEM":[{"nama":"WULAN TUSTIANA, S.H.","no":1,"suara":{"SAPTOSARI":4781,"PALIYAN":1184,"PANGGANG":2306,"TANJUNGSARI":1253,"PURWOSARI":605},"total":10129},{"nama":"KUSWARINI, S.Pd.SD.","no":2,"suara":{"SAPTOSARI":1841,"PALIYAN":201,"PANGGANG":289,"TANJUNGSARI":11,"PURWOSARI":9},"total":2351},{"nama":"YOHANES EKO PRASETYO","no":3,"suara":{"SAPTOSARI":21,"PALIYAN":9,"PANGGANG":22,"TANJUNGSARI":12,"PURWOSARI":8},"total":72},{"nama":"ENDAH HERWANTI","no":4,"suara":{"SAPTOSARI":16,"PALIYAN":14,"PANGGANG":13,"TANJUNGSARI":11,"PURWOSARI":9},"total":63},{"nama":"RINO","no":5,"suara":{"SAPTOSARI":1781,"PALIYAN":138,"PANGGANG":1734,"TANJUNGSARI":190,"PURWOSARI":1345},"total":5188},{"nama":"PARDIYANA","no":6,"suara":{"SAPTOSARI":3,"PALIYAN":0,"PANGGANG":1,"TANJUNGSARI":3,"PURWOSARI":3},"total":10},{"nama":"TAUFIK HIDAYANTI","no":7,"suara":{"SAPTOSARI":1,"PALIYAN":5,"PANGGANG":5,"TANJUNGSARI":2,"PURWOSARI":0},"total":13},{"nama":"BEKTI YULIANTO","no":8,"suara":{"SAPTOSARI":2,"PALIYAN":0,"PANGGANG":4,"TANJUNGSARI":2,"PURWOSARI":3},"total":11}],"PKS":[{"nama":"MUSDIYANA","no":1,"suara":{"SAPTOSARI":276,"PALIYAN":101,"PANGGANG":1896,"TANJUNGSARI":39,"PURWOSARI":333},"total":2645},{"nama":"ZAENAL ABIDIN","no":2,"suara":{"SAPTOSARI":172,"PALIYAN":2956,"PANGGANG":192,"TANJUNGSARI":246,"PURWOSARI":42},"total":3608},{"nama":"SUNDARI, S.Pd. AUD.","no":3,"suara":{"SAPTOSARI":13,"PALIYAN":27,"PANGGANG":17,"TANJUNGSARI":287,"PURWOSARI":17},"total":361},{"nama":"SARDI, S.Pd.I.","no":4,"suara":{"SAPTOSARI":8,"PALIYAN":32,"PANGGANG":8,"TANJUNGSARI":41,"PURWOSARI":4},"total":93},{"nama":"SAPTO WURIYANTO","no":5,"suara":{"SAPTOSARI":10,"PALIYAN":1390,"PANGGANG":12,"TANJUNGSARI":5,"PURWOSARI":19},"total":1436},{"nama":"YUYUN KRISMONIATI","no":6,"suara":{"SAPTOSARI":15,"PALIYAN":83,"PANGGANG":4,"TANJUNGSARI":4,"PURWOSARI":3},"total":109},{"nama":"SURATINI, S. Pd.I.","no":7,"suara":{"SAPTOSARI":2,"PALIYAN":4,"PANGGANG":9,"TANJUNGSARI":5,"PURWOSARI":196},"total":216},{"nama":"BASITH IN RAMADAN","no":8,"suara":{"SAPTOSARI":12,"PALIYAN":9,"PANGGANG":83,"TANJUNGSARI":9,"PURWOSARI":13},"total":126},{"nama":"TRIYANTO","no":9,"suara":{"SAPTOSARI":4,"PALIYAN":7,"PANGGANG":4,"TANJUNGSARI":4,"PURWOSARI":3},"total":22}],"PSI":[{"nama":"JONI SANTOSO","no":1,"suara":{"SAPTOSARI":382,"PALIYAN":1462,"PANGGANG":179,"TANJUNGSARI":691,"PURWOSARI":50},"total":2764},{"nama":"WAHYU AGUNG NUGROHO","no":2,"suara":{"SAPTOSARI":20,"PALIYAN":20,"PANGGANG":9,"TANJUNGSARI":18,"PURWOSARI":7},"total":74},{"nama":"TITIK SUNYIATI","no":3,"suara":{"SAPTOSARI":9,"PALIYAN":20,"PANGGANG":16,"TANJUNGSARI":17,"PURWOSARI":1},"total":63},{"nama":"YUHASTO","no":4,"suara":{"SAPTOSARI":1,"PALIYAN":7,"PANGGANG":1,"TANJUNGSARI":19,"PURWOSARI":1},"total":29},{"nama":"WILIS KARMITA","no":5,"suara":{"SAPTOSARI":5,"PALIYAN":5,"PANGGANG":2,"TANJUNGSARI":5,"PURWOSARI":3},"total":20}]}},"terpilih":{"1":{"PKB":[{"nama":"ARIEF GUNADI, S.Ag., M.Pd.I.","no":1,"suara":9190},{"nama":"HANIF AFADIL DAROJAT, S.M.","no":9,"suara":3727}],"GERINDRA":[{"nama":"RIDA MUSTHOFA","no":1,"suara":4289}],"PDIP":[{"nama":"Drs. SUGITO, M.SI.","no":1,"suara":4287}],"GOLKAR":[{"nama":"HERI NUGROHO, S.S.","no":1,"suara":8918}],"NASDEM":[{"nama":"RIAN EKO WIBOWO, S.I.P.","no":1,"suara":10038}],"PKS":[{"nama":"WIDIYARTO","no":1,"suara":1474}],"PAN":[{"nama":"Drs. H. SUPRIYADI","no":1,"suara":5535}],"DEMOKRAT":[{"nama":"SUPRIYANI ASTUTI","no":1,"suara":4328}]},"2":{"PKB":[{"nama":"LUTHFI AFIF AZZAENURI","no":1,"suara":2160}],"GERINDRA":[{"nama":"ANGGA SANDY FARISMA","no":1,"suara":5637}],"PDIP":[{"nama":"MEGA NUSANTARA WATI PA, S.M.","no":3,"suara":4315}],"GOLKAR":[{"nama":"BOWO SUTRISNO","no":2,"suara":5226}],"NASDEM":[{"nama":"PORWADI","no":1,"suara":5731}],"PKS":[{"nama":"MARYATI","no":2,"suara":2230}],"PAN":[{"nama":"SUHARJO, S.E.","no":1,"suara":4865}],"DEMOKRAT":[{"nama":"EKO RUSTANTO","no":1,"suara":3907}]},"3":{"PKB":[{"nama":"DWI WAHYU ASMOROWATI","no":1,"suara":4970}],"GERINDRA":[{"nama":"ECKWAN MULYANA, S.E.","no":1,"suara":8714}],"PDIP":[{"nama":"UNTUNG ARDIYANTO, S.A.P.","no":2,"suara":6269},{"nama":"LASARUS ARINTOKO, S.Pt.","no":4,"suara":4767}],"GOLKAR":[{"nama":"GUNAWAN, S.E.","no":1,"suara":8719},{"nama":"SINGGIH MURDIANTO, S.I.P., S.Pd.","no":2,"suara":2579}],"NASDEM":[{"nama":"SILVIA MEGA HARMINANDA PUTRI, S.M.","no":2,"suara":5939},{"nama":"ARI PRABOWO","no":3,"suara":5351}],"PKS":[{"nama":"WAHYU SUHARJO","no":2,"suara":3729}],"PAN":[{"nama":"SUGENG NURMANTO, S.H., M.M.","no":1,"suara":5173}]},"4":{"PKB":[{"nama":"SUWIGNYO","no":1,"suara":6990},{"nama":"IBNU SUGENG RIYANTO","no":2,"suara":3561}],"GERINDRA":[{"nama":"MARYANTA, A.Md.","no":1,"suara":4479}],"PDIP":[{"nama":"SIGIT SUBARNO, S.A.P.","no":4,"suara":5779},{"nama":"AGUS JOKO KRISWANTO","no":2,"suara":4380}],"GOLKAR":[{"nama":"ANTI KUMALA SARI, S.T.","no":9,"suara":3893}],"NASDEM":[{"nama":"HERI PURWANTO","no":1,"suara":5142}],"PKS":[{"nama":"SUJAKA","no":4,"suara":3501}],"PAN":[{"nama":"WIWIK WIDIASTUTI, S.E., M.M.","no":1,"suara":6888}]},"5":{"PKB":[{"nama":"SULASTINI, S.Pd.","no":2,"suara":5494}],"GERINDRA":[{"nama":"RIZA RAIS","no":1,"suara":3876}],"PDIP":[{"nama":"Dra. ENDANG SRI SUMIYARTINI, M.A.P.","no":2,"suara":5758},{"nama":"HERI YULIYANTO","no":3,"suara":5310}],"GOLKAR":[{"nama":"ERY AGUSTIN S., S.E., M.M.","no":1,"suara":3631}],"NASDEM":[{"nama":"WULAN TUSTIANA, S.H.","no":1,"suara":10129},{"nama":"RINO","no":5,"suara":5188}],"PKS":[{"nama":"ZAENAL ABIDIN","no":2,"suara":3608}],"PSI":[{"nama":"JONI SANTOSO","no":1,"suara":2764}]}}};
+const GEO = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"NAME":"GEDANGSARI"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.5951,-7.8548],[110.589,-7.8595],[110.5864,-7.8648],[110.5876,-7.8722],[110.5865,-7.8802],[110.5913,-7.8855],[110.5886,-7.8972],[110.586,-7.9017],[110.5839,-7.9024],[110.5812,-7.9004],[110.5782,-7.8949],[110.5749,-7.8969],[110.5715,-7.8931],[110.5654,-7.8953],[110.5637,-7.8925],[110.5621,-7.8935],[110.5627,-7.8812],[110.5675,-7.8692],[110.566,-7.8658],[110.5694,-7.8562],[110.5688,-7.8477],[110.5714,-7.8404],[110.5715,-7.8368],[110.5654,-7.8327],[110.5711,-7.8252],[110.5613,-7.8198],[110.5592,-7.8167],[110.5579,-7.8202],[110.5528,-7.8193],[110.5492,-7.8216],[110.5427,-7.8215],[110.5421,-7.8198],[110.5455,-7.8157],[110.5465,-7.8098],[110.5446,-7.8074],[110.5465,-7.798],[110.544,-7.7965],[110.5437,-7.7931],[110.5484,-7.7912],[110.5513,-7.7948],[110.5554,-7.7951],[110.5552,-7.793],[110.5533,-7.7925],[110.5544,-7.7907],[110.5535,-7.7871],[110.5554,-7.7868],[110.5559,-7.7841],[110.5636,-7.7824],[110.5776,-7.7895],[110.5822,-7.7894],[110.5824,-7.7914],[110.5829,-7.7897],[110.5848,-7.7909],[110.5839,-7.798],[110.576,-7.803],[110.577,-7.8071],[110.5861,-7.8028],[110.588,-7.805],[110.5858,-7.8086],[110.5945,-7.8062],[110.6001,-7.8067],[110.6008,-7.8048],[110.5987,-7.7999],[110.6071,-7.7984],[110.6073,-7.7966],[110.6079,-7.7982],[110.6121,-7.7988],[110.6161,-7.8021],[110.6185,-7.7991],[110.6214,-7.7996],[110.6249,-7.8036],[110.6287,-7.8004],[110.6382,-7.8004],[110.647,-7.7952],[110.6565,-7.8046],[110.658,-7.8048],[110.6618,-7.799],[110.6644,-7.7998],[110.6589,-7.8079],[110.6595,-7.8159],[110.6571,-7.8191],[110.6465,-7.8202],[110.6472,-7.8261],[110.6388,-7.8305],[110.6326,-7.8304],[110.6189,-7.8409],[110.6177,-7.8401],[110.6118,-7.8425],[110.6122,-7.8477],[110.6099,-7.8489],[110.6055,-7.8507],[110.5957,-7.85],[110.5951,-7.8548]]]]}},{"type":"Feature","properties":{"NAME":"GIRISUBO"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.8195,-8.2031],[110.8201,-8.2027],[110.8204,-8.2028],[110.8198,-8.2036],[110.8195,-8.2031]]],[[[110.8341,-8.1753],[110.8326,-8.1808],[110.8346,-8.1898],[110.8292,-8.1948],[110.8301,-8.2028],[110.8287,-8.204],[110.825,-8.2024],[110.8213,-8.2033],[110.8183,-8.1999],[110.81,-8.1987],[110.8075,-8.2006],[110.8058,-8.1982],[110.7995,-8.1979],[110.7974,-8.1956],[110.799,-8.1913],[110.7978,-8.19],[110.7937,-8.1935],[110.7908,-8.1927],[110.7893,-8.1941],[110.7873,-8.1924],[110.7816,-8.1962],[110.7748,-8.1968],[110.7728,-8.1952],[110.7667,-8.1967],[110.7635,-8.1952],[110.7552,-8.1974],[110.7538,-8.1953],[110.7487,-8.197],[110.7381,-8.1925],[110.7315,-8.1926],[110.7253,-8.1994],[110.7227,-8.1968],[110.7204,-8.1995],[110.7151,-8.1972],[110.7091,-8.2006],[110.7063,-8.1998],[110.7059,-8.1976],[110.7075,-8.1929],[110.7103,-8.1923],[110.7103,-8.1867],[110.7087,-8.1839],[110.7061,-8.1835],[110.7041,-8.186],[110.7013,-8.1847],[110.6996,-8.1873],[110.6988,-8.1858],[110.6909,-8.1873],[110.6887,-8.1859],[110.6884,-8.1822],[110.6912,-8.1779],[110.6912,-8.1622],[110.693,-8.1586],[110.6921,-8.1458],[110.6978,-8.1335],[110.6972,-8.1267],[110.6999,-8.1265],[110.7052,-8.1314],[110.7137,-8.1336],[110.7133,-8.1392],[110.7114,-8.1415],[110.7174,-8.1437],[110.7297,-8.1383],[110.7335,-8.1314],[110.738,-8.1313],[110.7439,-8.1385],[110.7413,-8.1455],[110.7446,-8.1443],[110.7497,-8.1456],[110.7552,-8.142],[110.7549,-8.1247],[110.7576,-8.116],[110.7731,-8.1203],[110.7748,-8.1256],[110.772,-8.1271],[110.771,-8.1311],[110.773,-8.1324],[110.7776,-8.1334],[110.7874,-8.1304],[110.7855,-8.1397],[110.7856,-8.1489],[110.7902,-8.1583],[110.7962,-8.1623],[110.7998,-8.1623],[110.8091,-8.156],[110.8121,-8.1468],[110.8171,-8.1436],[110.8186,-8.1443],[110.8164,-8.1536],[110.8184,-8.1586],[110.8231,-8.1613],[110.8264,-8.1698],[110.8341,-8.1753]]],[[[110.7187,-8.2006],[110.7193,-8.1993],[110.72,-8.2015],[110.7195,-8.2012],[110.7187,-8.2006]]],[[[110.7126,-8.1994],[110.7126,-8.1989],[110.7132,-8.1993],[110.713,-8.1996],[110.7126,-8.1994]]],[[[110.7445,-8.1956],[110.7449,-8.1954],[110.7448,-8.1958],[110.7447,-8.1958],[110.7445,-8.1956]]]]}},{"type":"Feature","properties":{"NAME":"KARANGMOJO"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.6419,-7.9719],[110.639,-7.9833],[110.6316,-7.9836],[110.6301,-7.9821],[110.6305,-7.9736],[110.6286,-7.9716],[110.6288,-7.9686],[110.6259,-7.9694],[110.6233,-7.9651],[110.6241,-7.9599],[110.6217,-7.9587],[110.6219,-7.9531],[110.6166,-7.9519],[110.617,-7.9363],[110.6215,-7.9269],[110.621,-7.9165],[110.6273,-7.9148],[110.6282,-7.9105],[110.6319,-7.9097],[110.634,-7.9131],[110.6431,-7.9143],[110.6439,-7.9169],[110.654,-7.9169],[110.6556,-7.912],[110.6595,-7.9092],[110.6588,-7.9067],[110.6642,-7.9031],[110.6683,-7.9042],[110.6744,-7.903],[110.6754,-7.9059],[110.6775,-7.8992],[110.6828,-7.899],[110.6829,-7.8958],[110.6797,-7.8956],[110.6797,-7.8945],[110.6839,-7.892],[110.6845,-7.8896],[110.6826,-7.8898],[110.6801,-7.886],[110.6809,-7.8829],[110.6912,-7.8866],[110.6928,-7.8917],[110.6976,-7.8894],[110.6994,-7.8864],[110.7043,-7.8871],[110.7023,-7.8905],[110.7072,-7.8956],[110.709,-7.9022],[110.7103,-7.9025],[110.7092,-7.9111],[110.707,-7.9131],[110.7097,-7.9154],[110.7104,-7.9186],[110.7102,-7.923],[110.7081,-7.9241],[110.7094,-7.9319],[110.7146,-7.9389],[110.7152,-7.9424],[110.7121,-7.9459],[110.7014,-7.9459],[110.7004,-7.9504],[110.7033,-7.9531],[110.7057,-7.9514],[110.7061,-7.9533],[110.7085,-7.9509],[110.708,-7.9559],[110.7095,-7.9573],[110.7065,-7.957],[110.7075,-7.9605],[110.7056,-7.9601],[110.7049,-7.9622],[110.7027,-7.9617],[110.7029,-7.9671],[110.6987,-7.9699],[110.6978,-7.9746],[110.7015,-7.9737],[110.7013,-7.9792],[110.6953,-7.9784],[110.6926,-7.9802],[110.6827,-7.9804],[110.6739,-7.975],[110.6667,-7.976],[110.6654,-7.9825],[110.6634,-7.9804],[110.6625,-7.9827],[110.6604,-7.982],[110.662,-7.9816],[110.6611,-7.9774],[110.6599,-7.9793],[110.6559,-7.9771],[110.6533,-7.9753],[110.6529,-7.9719],[110.6419,-7.9719]]]]}},{"type":"Feature","properties":{"NAME":"NGAWEN"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.6904,-7.8866],[110.6774,-7.8821],[110.6702,-7.8743],[110.6676,-7.8671],[110.6683,-7.8598],[110.6652,-7.852],[110.6646,-7.8399],[110.6615,-7.8319],[110.6631,-7.8253],[110.6596,-7.8249],[110.6586,-7.8201],[110.6551,-7.82],[110.6595,-7.8159],[110.6589,-7.8079],[110.6621,-7.8017],[110.6644,-7.8004],[110.6614,-7.7994],[110.6622,-7.7964],[110.6644,-7.7926],[110.6667,-7.7929],[110.6703,-7.7898],[110.6687,-7.7871],[110.6704,-7.7862],[110.6729,-7.7865],[110.6766,-7.7914],[110.6722,-7.7959],[110.6728,-7.8001],[110.6707,-7.8033],[110.675,-7.8032],[110.6796,-7.8065],[110.6804,-7.8056],[110.6921,-7.8084],[110.7087,-7.8053],[110.7142,-7.799],[110.7128,-7.7919],[110.7164,-7.7915],[110.7239,-7.7944],[110.7286,-7.7978],[110.7286,-7.8005],[110.7328,-7.8012],[110.743,-7.808],[110.7414,-7.8146],[110.7349,-7.819],[110.7384,-7.8266],[110.735,-7.8322],[110.7306,-7.831],[110.7318,-7.825],[110.7303,-7.8239],[110.7214,-7.8219],[110.7168,-7.8247],[110.7126,-7.8235],[110.7053,-7.8485],[110.7025,-7.8477],[110.699,-7.8516],[110.7002,-7.8548],[110.6981,-7.8589],[110.6983,-7.8664],[110.6938,-7.874],[110.6904,-7.8866]]]]}},{"type":"Feature","properties":{"NAME":"NGLIPAR"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.6589,-7.907],[110.6595,-7.9092],[110.6556,-7.912],[110.654,-7.9169],[110.6439,-7.9169],[110.6431,-7.9143],[110.634,-7.9131],[110.6319,-7.9097],[110.6282,-7.9105],[110.627,-7.9149],[110.6157,-7.9165],[110.6097,-7.9124],[110.6075,-7.9089],[110.5992,-7.909],[110.5927,-7.9061],[110.5872,-7.9002],[110.5913,-7.8855],[110.5865,-7.8802],[110.5876,-7.8722],[110.5864,-7.8648],[110.589,-7.8595],[110.5951,-7.8548],[110.5957,-7.85],[110.6056,-7.8507],[110.612,-7.8479],[110.6118,-7.8425],[110.6177,-7.8401],[110.6189,-7.8409],[110.6326,-7.8304],[110.6388,-7.8305],[110.6472,-7.8261],[110.6459,-7.8215],[110.6471,-7.82],[110.6586,-7.8201],[110.6596,-7.8249],[110.6631,-7.8253],[110.6615,-7.8319],[110.6646,-7.8399],[110.6652,-7.852],[110.6683,-7.8598],[110.6676,-7.8668],[110.6691,-7.8719],[110.6774,-7.8821],[110.6809,-7.8829],[110.6801,-7.886],[110.6826,-7.8898],[110.6845,-7.8896],[110.6839,-7.892],[110.6797,-7.8945],[110.6797,-7.8956],[110.6829,-7.8958],[110.6828,-7.8991],[110.6775,-7.8992],[110.6754,-7.9059],[110.6744,-7.903],[110.6683,-7.9042],[110.6642,-7.9031],[110.6589,-7.907]]]]}},{"type":"Feature","properties":{"NAME":"PALIYAN"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.5462,-7.9814],[110.5508,-7.9782],[110.5603,-7.9799],[110.5577,-7.9856],[110.5554,-7.9868],[110.5558,-7.9883],[110.561,-7.9884],[110.5602,-7.996],[110.5577,-7.9953],[110.5569,-7.9972],[110.5588,-8.0003],[110.5669,-8.0046],[110.5656,-8.0096],[110.5665,-8.012],[110.5643,-8.0139],[110.5661,-8.0172],[110.57,-8.018],[110.5717,-8.0203],[110.5705,-8.0219],[110.5725,-8.022],[110.5728,-8.0239],[110.5699,-8.0233],[110.5682,-8.032],[110.5646,-8.0332],[110.5616,-8.0415],[110.563,-8.0508],[110.5593,-8.0569],[110.5587,-8.0624],[110.5612,-8.0726],[110.559,-8.0778],[110.5567,-8.0782],[110.5573,-8.0844],[110.555,-8.0863],[110.5525,-8.0854],[110.5476,-8.0796],[110.547,-8.0625],[110.5494,-8.0588],[110.5517,-8.047],[110.5517,-8.0418],[110.5497,-8.0413],[110.5523,-8.0375],[110.5486,-8.0283],[110.5413,-8.0342],[110.5342,-8.0307],[110.5295,-8.0352],[110.5275,-8.0421],[110.5278,-8.053],[110.5221,-8.0548],[110.5174,-8.0502],[110.5166,-8.0393],[110.5141,-8.0365],[110.5144,-8.0328],[110.507,-8.0347],[110.5077,-8.0293],[110.5055,-8.02],[110.502,-8.0206],[110.5023,-8.0235],[110.4976,-8.0188],[110.486,-8.0141],[110.4769,-8.0033],[110.4743,-8.0042],[110.4724,-7.9991],[110.474,-7.9948],[110.4761,-7.9953],[110.4766,-7.9977],[110.4786,-7.9966],[110.4865,-7.9978],[110.4886,-7.9904],[110.4885,-7.9809],[110.5006,-7.9816],[110.5154,-7.9775],[110.5239,-7.9832],[110.5268,-7.9811],[110.5246,-7.9794],[110.5255,-7.9765],[110.5331,-7.9744],[110.5368,-7.9766],[110.5402,-7.9738],[110.5438,-7.9752],[110.5462,-7.9814]]]]}},{"type":"Feature","properties":{"NAME":"PANGGANG"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.4686,-8.1084],[110.4694,-8.1104],[110.4684,-8.1092],[110.4673,-8.1103],[110.4626,-8.1062],[110.4503,-8.1005],[110.442,-8.101],[110.4408,-8.0989],[110.4389,-8.1007],[110.4382,-8.0994],[110.4365,-8.1002],[110.436,-8.0983],[110.4341,-8.0986],[110.4347,-8.0936],[110.4303,-8.0893],[110.4187,-8.0867],[110.4181,-8.0847],[110.4161,-8.0844],[110.4164,-8.0826],[110.4098,-8.0814],[110.4089,-8.0793],[110.4046,-8.0795],[110.4027,-8.07],[110.4061,-8.0649],[110.4073,-8.0579],[110.4161,-8.0368],[110.416,-8.027],[110.4176,-8.0233],[110.4116,-8.0189],[110.4079,-8.0082],[110.4039,-8.0058],[110.3985,-8.0061],[110.3974,-7.9918],[110.3918,-7.981],[110.3968,-7.9807],[110.398,-7.9793],[110.3964,-7.9698],[110.4028,-7.9689],[110.4087,-7.972],[110.4136,-7.9714],[110.422,-7.9735],[110.4284,-7.9702],[110.4329,-7.9643],[110.4357,-7.9668],[110.441,-7.9675],[110.4429,-7.9772],[110.4539,-7.9914],[110.4606,-7.9956],[110.4647,-7.9932],[110.4628,-7.9881],[110.4642,-7.9884],[110.466,-7.9857],[110.471,-7.9869],[110.4877,-7.9857],[110.4886,-7.9904],[110.4865,-7.9978],[110.4786,-7.9966],[110.4766,-7.9977],[110.4761,-7.9953],[110.474,-7.9948],[110.4724,-7.9991],[110.4743,-8.0042],[110.4769,-8.0033],[110.4819,-8.0079],[110.4854,-8.0136],[110.4902,-8.0154],[110.4914,-8.0182],[110.4759,-8.03],[110.4785,-8.0417],[110.4698,-8.0554],[110.4691,-8.0631],[110.4623,-8.0629],[110.4596,-8.0643],[110.4608,-8.0855],[110.4631,-8.095],[110.4669,-8.0994],[110.4662,-8.1051],[110.4686,-8.1084]]]]}},{"type":"Feature","properties":{"NAME":"PATUK"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.5657,-7.8329],[110.5715,-7.8368],[110.5714,-7.8404],[110.5688,-7.8477],[110.5694,-7.8562],[110.566,-7.8658],[110.5675,-7.8692],[110.5627,-7.8812],[110.5619,-7.8982],[110.5597,-7.8953],[110.5541,-7.8949],[110.548,-7.8911],[110.5406,-7.8956],[110.5317,-7.8967],[110.5287,-7.8946],[110.5245,-7.9005],[110.5263,-7.9044],[110.5253,-7.9067],[110.5208,-7.9089],[110.5149,-7.9092],[110.5137,-7.9071],[110.5148,-7.9039],[110.513,-7.8875],[110.5089,-7.8849],[110.501,-7.8849],[110.5018,-7.8881],[110.4932,-7.8879],[110.4921,-7.8897],[110.4951,-7.891],[110.493,-7.8918],[110.4835,-7.8886],[110.4765,-7.89],[110.4769,-7.8883],[110.4706,-7.8769],[110.4737,-7.8752],[110.4682,-7.8707],[110.4675,-7.8667],[110.4705,-7.8618],[110.4728,-7.8611],[110.4738,-7.8544],[110.4829,-7.8409],[110.4876,-7.8399],[110.489,-7.8375],[110.4945,-7.8394],[110.4979,-7.8379],[110.5163,-7.8376],[110.5212,-7.8339],[110.5195,-7.831],[110.5227,-7.8281],[110.531,-7.8259],[110.5298,-7.8238],[110.5323,-7.8235],[110.5325,-7.8248],[110.5347,-7.8226],[110.5405,-7.824],[110.5442,-7.8207],[110.5492,-7.8216],[110.5528,-7.8193],[110.5579,-7.8202],[110.5592,-7.8167],[110.5613,-7.8198],[110.5711,-7.8252],[110.5657,-7.8329]]]]}},{"type":"Feature","properties":{"NAME":"PLAYEN"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.4512,-7.9472],[110.455,-7.9523],[110.4513,-7.9555],[110.4508,-7.962],[110.4547,-7.9673],[110.4574,-7.9653],[110.4572,-7.9576],[110.4665,-7.9544],[110.4673,-7.9556],[110.4645,-7.9575],[110.4649,-7.9594],[110.4707,-7.9628],[110.4678,-7.9666],[110.4645,-7.9667],[110.4634,-7.9685],[110.4676,-7.9713],[110.4692,-7.9698],[110.4731,-7.9701],[110.4748,-7.9719],[110.4775,-7.9712],[110.4726,-7.9673],[110.4751,-7.9667],[110.476,-7.9645],[110.4726,-7.9538],[110.478,-7.9503],[110.4764,-7.9427],[110.4823,-7.9421],[110.488,-7.9452],[110.4896,-7.9424],[110.4886,-7.9392],[110.4911,-7.9397],[110.4926,-7.9381],[110.4936,-7.9322],[110.4917,-7.9261],[110.4962,-7.915],[110.4983,-7.9008],[110.4959,-7.8966],[110.4964,-7.8922],[110.4921,-7.8889],[110.495,-7.8874],[110.502,-7.888],[110.501,-7.8849],[110.5089,-7.8849],[110.513,-7.8873],[110.5148,-7.9039],[110.5137,-7.9071],[110.5149,-7.9092],[110.5208,-7.9089],[110.5253,-7.9067],[110.5263,-7.9044],[110.5245,-7.9005],[110.5286,-7.8946],[110.5317,-7.8967],[110.5406,-7.8956],[110.5478,-7.8911],[110.5541,-7.8949],[110.5597,-7.8953],[110.5619,-7.8982],[110.563,-7.8925],[110.5652,-7.8953],[110.5722,-7.8933],[110.5745,-7.8969],[110.5782,-7.8949],[110.5802,-7.8994],[110.5857,-7.9027],[110.5835,-7.9092],[110.5793,-7.9132],[110.5831,-7.9211],[110.5839,-7.9357],[110.5896,-7.9517],[110.5866,-7.9554],[110.582,-7.9519],[110.5787,-7.9515],[110.5657,-7.9584],[110.5639,-7.9577],[110.5643,-7.9544],[110.5622,-7.9527],[110.5611,-7.9584],[110.558,-7.9568],[110.5572,-7.9651],[110.5507,-7.9748],[110.5499,-7.9786],[110.5468,-7.9817],[110.5438,-7.9752],[110.5402,-7.9738],[110.5368,-7.9766],[110.5331,-7.9744],[110.5255,-7.9765],[110.5246,-7.9794],[110.5268,-7.9811],[110.5239,-7.9832],[110.5154,-7.9775],[110.5006,-7.9816],[110.4885,-7.9809],[110.4877,-7.9857],[110.4653,-7.9861],[110.4642,-7.9884],[110.4628,-7.9881],[110.4646,-7.9933],[110.46,-7.9954],[110.4526,-7.9899],[110.4413,-7.9738],[110.441,-7.9675],[110.4441,-7.9656],[110.4436,-7.9513],[110.449,-7.9471],[110.4512,-7.9472]]]]}},{"type":"Feature","properties":{"NAME":"PONJONG"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.7129,-8.0209],[110.7172,-8.0245],[110.7178,-8.0273],[110.7099,-8.0338],[110.7061,-8.0323],[110.6957,-8.0331],[110.6922,-8.0281],[110.6838,-8.029],[110.6795,-8.0263],[110.679,-8.0173],[110.6872,-8.0136],[110.6875,-8.0067],[110.6797,-8.0019],[110.6794,-8.0001],[110.683,-7.9959],[110.6774,-7.9959],[110.678,-7.9877],[110.6756,-7.985],[110.6777,-7.9839],[110.6775,-7.9778],[110.6754,-7.9757],[110.6788,-7.9772],[110.68,-7.9799],[110.6829,-7.9804],[110.6926,-7.9802],[110.6953,-7.9784],[110.7013,-7.9792],[110.7015,-7.9737],[110.6978,-7.9746],[110.6987,-7.9699],[110.7029,-7.9671],[110.7027,-7.9617],[110.7049,-7.9622],[110.7056,-7.9601],[110.7075,-7.9605],[110.7065,-7.957],[110.7095,-7.9573],[110.708,-7.9559],[110.7085,-7.9509],[110.7061,-7.9533],[110.7057,-7.9514],[110.7033,-7.9531],[110.7004,-7.9504],[110.7014,-7.9459],[110.7121,-7.9459],[110.7152,-7.9424],[110.7146,-7.9389],[110.7102,-7.9344],[110.7081,-7.9241],[110.7102,-7.923],[110.7104,-7.9186],[110.7097,-7.9154],[110.707,-7.9131],[110.7092,-7.9111],[110.7103,-7.9025],[110.7135,-7.9041],[110.7195,-7.9017],[110.7197,-7.9045],[110.7258,-7.9044],[110.7291,-7.9074],[110.7384,-7.9027],[110.7407,-7.9075],[110.7473,-7.9083],[110.7553,-7.9033],[110.7656,-7.9093],[110.7699,-7.9086],[110.7692,-7.9156],[110.7722,-7.9282],[110.7704,-7.9313],[110.7701,-7.9423],[110.7716,-7.9459],[110.7683,-7.9556],[110.7684,-7.9795],[110.766,-7.99],[110.7608,-7.9911],[110.7617,-8.0035],[110.7569,-8.0123],[110.7542,-8.0258],[110.756,-8.0308],[110.7545,-8.0313],[110.7532,-8.036],[110.7478,-8.0346],[110.7436,-8.038],[110.736,-8.0341],[110.7287,-8.0386],[110.7273,-8.037],[110.7273,-8.0286],[110.7296,-8.0246],[110.7284,-8.022],[110.7256,-8.0215],[110.7248,-8.0179],[110.7229,-8.0166],[110.7173,-8.0174],[110.7162,-8.0189],[110.7129,-8.0187],[110.7129,-8.0209]]]]}},{"type":"Feature","properties":{"NAME":"PURWOSARI"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.3995,-8.0059],[110.4039,-8.0058],[110.4079,-8.0082],[110.4116,-8.0189],[110.4176,-8.0233],[110.416,-8.027],[110.4161,-8.0368],[110.4073,-8.0579],[110.4061,-8.0649],[110.4027,-8.07],[110.4042,-8.0799],[110.402,-8.0778],[110.3987,-8.0788],[110.3965,-8.0767],[110.3918,-8.0761],[110.3872,-8.0723],[110.3752,-8.0716],[110.3694,-8.0648],[110.3682,-8.0611],[110.3637,-8.0604],[110.3595,-8.0569],[110.3507,-8.0445],[110.3446,-8.0303],[110.3401,-8.0281],[110.3367,-8.021],[110.333,-8.0175],[110.3336,-8.0159],[110.3292,-8.0061],[110.3312,-7.9989],[110.3338,-7.997],[110.34,-7.9947],[110.3512,-7.9955],[110.3554,-7.9915],[110.3551,-7.9877],[110.3523,-7.9899],[110.3502,-7.9889],[110.3549,-7.9808],[110.3511,-7.9778],[110.3503,-7.9751],[110.3578,-7.9812],[110.3644,-7.9836],[110.3676,-7.9734],[110.3809,-7.982],[110.3918,-7.9806],[110.3939,-7.9872],[110.3974,-7.9918],[110.3972,-7.9991],[110.3995,-8.0059]]]]}},{"type":"Feature","properties":{"NAME":"RONGKOP"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.782,-8.0891],[110.7884,-8.1086],[110.7899,-8.1255],[110.7874,-8.1304],[110.7776,-8.1334],[110.773,-8.1324],[110.771,-8.1311],[110.772,-8.1271],[110.7748,-8.1256],[110.7731,-8.1203],[110.7576,-8.116],[110.7549,-8.1247],[110.7552,-8.142],[110.7518,-8.1451],[110.7446,-8.1443],[110.7413,-8.1456],[110.7439,-8.1385],[110.7367,-8.1309],[110.7333,-8.1315],[110.7298,-8.1382],[110.7247,-8.1414],[110.7212,-8.1414],[110.7175,-8.1437],[110.7114,-8.1415],[110.7133,-8.1392],[110.7137,-8.1336],[110.7055,-8.1315],[110.6999,-8.1265],[110.6972,-8.1265],[110.6997,-8.1234],[110.7047,-8.1223],[110.7141,-8.1122],[110.7128,-8.1031],[110.718,-8.0974],[110.7155,-8.0856],[110.7163,-8.0807],[110.7125,-8.0761],[110.7122,-8.0714],[110.7185,-8.061],[110.7233,-8.0567],[110.7242,-8.0502],[110.7189,-8.0462],[110.7137,-8.0467],[110.7087,-8.0393],[110.7041,-8.0378],[110.7036,-8.0353],[110.7038,-8.0328],[110.7099,-8.0338],[110.7178,-8.0273],[110.7172,-8.0245],[110.7132,-8.0216],[110.7129,-8.0187],[110.7229,-8.0166],[110.7251,-8.0182],[110.7259,-8.0219],[110.7292,-8.0229],[110.7273,-8.0286],[110.7273,-8.037],[110.7287,-8.0386],[110.736,-8.0341],[110.7436,-8.038],[110.7478,-8.0346],[110.7532,-8.036],[110.756,-8.0301],[110.7666,-8.0441],[110.7718,-8.058],[110.7785,-8.0676],[110.7795,-8.085],[110.782,-8.0891]]]]}},{"type":"Feature","properties":{"NAME":"SAPTOSARI"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.5231,-8.0548],[110.5278,-8.053],[110.5275,-8.0421],[110.5295,-8.0352],[110.5342,-8.0307],[110.5413,-8.0342],[110.5486,-8.0283],[110.5523,-8.0375],[110.5497,-8.0413],[110.5517,-8.0418],[110.5517,-8.047],[110.5494,-8.0588],[110.547,-8.0625],[110.5476,-8.0796],[110.5533,-8.0859],[110.5553,-8.0862],[110.5573,-8.0844],[110.5576,-8.0962],[110.5517,-8.1104],[110.5484,-8.1128],[110.5456,-8.1187],[110.5458,-8.1272],[110.5483,-8.1292],[110.547,-8.1325],[110.5456,-8.132],[110.5463,-8.1355],[110.5348,-8.1302],[110.533,-8.1317],[110.5312,-8.1306],[110.5278,-8.1316],[110.5281,-8.1294],[110.5262,-8.1304],[110.525,-8.1282],[110.5231,-8.1291],[110.522,-8.1261],[110.5173,-8.1253],[110.5167,-8.1228],[110.5147,-8.1234],[110.5148,-8.1214],[110.5131,-8.124],[110.5033,-8.1185],[110.497,-8.1179],[110.4965,-8.1166],[110.4913,-8.1171],[110.4883,-8.113],[110.4863,-8.1137],[110.4858,-8.1122],[110.4816,-8.1123],[110.4767,-8.1098],[110.4718,-8.1104],[110.4662,-8.1054],[110.4669,-8.0994],[110.4629,-8.0945],[110.4608,-8.0855],[110.4596,-8.0643],[110.4623,-8.0629],[110.4691,-8.0631],[110.4698,-8.0554],[110.4785,-8.0417],[110.4759,-8.03],[110.4913,-8.0184],[110.4907,-8.0161],[110.4976,-8.0188],[110.5023,-8.0235],[110.502,-8.0206],[110.5055,-8.02],[110.5077,-8.0293],[110.507,-8.0347],[110.5144,-8.0328],[110.5141,-8.0365],[110.5166,-8.0393],[110.5174,-8.0502],[110.5231,-8.0548]]]]}},{"type":"Feature","properties":{"NAME":"SEMANU"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.6829,-8.0285],[110.692,-8.0281],[110.6957,-8.0331],[110.7038,-8.0328],[110.7041,-8.0378],[110.7087,-8.0393],[110.7137,-8.0467],[110.7189,-8.0462],[110.7241,-8.05],[110.7233,-8.0567],[110.7185,-8.061],[110.7123,-8.0708],[110.7125,-8.0761],[110.7163,-8.0807],[110.7155,-8.0856],[110.718,-8.0972],[110.7129,-8.1031],[110.6866,-8.079],[110.676,-8.0813],[110.6701,-8.0809],[110.6648,-8.0773],[110.6623,-8.0742],[110.6634,-8.0706],[110.6614,-8.0659],[110.6498,-8.063],[110.6472,-8.0586],[110.6439,-8.0565],[110.6435,-8.0454],[110.6419,-8.0432],[110.6375,-8.0432],[110.6299,-8.0464],[110.6214,-8.0431],[110.6103,-8.0434],[110.6052,-8.0496],[110.6075,-8.0581],[110.5959,-8.0564],[110.5906,-8.0585],[110.5888,-8.0464],[110.591,-8.0403],[110.5894,-8.0391],[110.5927,-8.0316],[110.591,-8.0301],[110.5924,-8.007],[110.5956,-8.0049],[110.6077,-8.0089],[110.6124,-7.9988],[110.624,-7.9917],[110.6235,-7.9852],[110.6267,-7.9854],[110.6301,-7.9821],[110.6316,-7.9836],[110.639,-7.9833],[110.6414,-7.9731],[110.6434,-7.9711],[110.6529,-7.9719],[110.6533,-7.9753],[110.6559,-7.9771],[110.6599,-7.9793],[110.6611,-7.9774],[110.662,-7.9816],[110.6604,-7.982],[110.6625,-7.9827],[110.6634,-7.9804],[110.6654,-7.9825],[110.6667,-7.976],[110.6746,-7.975],[110.6775,-7.9778],[110.6777,-7.9842],[110.6756,-7.985],[110.678,-7.9877],[110.6774,-7.9959],[110.683,-7.9959],[110.6794,-8.0001],[110.6797,-8.0019],[110.6875,-8.0067],[110.6872,-8.0136],[110.679,-8.0173],[110.6787,-8.0248],[110.6829,-8.0285]]]]}},{"type":"Feature","properties":{"NAME":"SEMIN"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.7498,-7.906],[110.7476,-7.9083],[110.7408,-7.9075],[110.7384,-7.9027],[110.7291,-7.9074],[110.7258,-7.9044],[110.7197,-7.9045],[110.7195,-7.9017],[110.7135,-7.9041],[110.709,-7.9022],[110.7072,-7.8956],[110.7022,-7.8901],[110.7043,-7.8871],[110.6994,-7.8864],[110.6976,-7.8894],[110.6928,-7.8917],[110.6912,-7.8895],[110.6938,-7.874],[110.6983,-7.8664],[110.6981,-7.8589],[110.7002,-7.8548],[110.699,-7.8516],[110.7025,-7.8477],[110.7053,-7.8485],[110.7126,-7.8235],[110.7168,-7.8247],[110.7214,-7.8219],[110.7303,-7.8239],[110.7318,-7.825],[110.7306,-7.831],[110.735,-7.8322],[110.7384,-7.8266],[110.7349,-7.819],[110.7414,-7.8146],[110.7426,-7.8113],[110.7454,-7.8184],[110.7515,-7.8198],[110.7517,-7.8239],[110.7577,-7.8277],[110.7634,-7.8241],[110.7641,-7.8191],[110.7627,-7.8157],[110.7653,-7.8134],[110.7644,-7.8099],[110.7722,-7.8085],[110.7751,-7.811],[110.7754,-7.8138],[110.7781,-7.8154],[110.7798,-7.8139],[110.7857,-7.8167],[110.7847,-7.8267],[110.783,-7.8299],[110.7825,-7.8465],[110.7845,-7.8473],[110.7831,-7.8515],[110.788,-7.8511],[110.7883,-7.855],[110.7862,-7.8577],[110.7841,-7.8578],[110.7843,-7.8607],[110.7826,-7.8629],[110.784,-7.8723],[110.7773,-7.8797],[110.7755,-7.8867],[110.7778,-7.8919],[110.771,-7.902],[110.7699,-7.9086],[110.7656,-7.9093],[110.7553,-7.9033],[110.7498,-7.906]]]]}},{"type":"Feature","properties":{"NAME":"TANJUNGSARI"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.5787,-8.1399],[110.5781,-8.1396],[110.5783,-8.1391],[110.5791,-8.1391],[110.5787,-8.1399]]],[[[110.555,-8.1346],[110.5551,-8.1343],[110.5554,-8.1344],[110.5554,-8.1347],[110.555,-8.1346]]],[[[110.5536,-8.1338],[110.5537,-8.1339],[110.5537,-8.1341],[110.5536,-8.134],[110.5536,-8.1338]]],[[[110.5576,-8.0778],[110.559,-8.0778],[110.5611,-8.0735],[110.5588,-8.0605],[110.5631,-8.0498],[110.5718,-8.0509],[110.5782,-8.055],[110.5817,-8.0596],[110.5861,-8.0601],[110.5954,-8.0564],[110.6075,-8.0581],[110.6052,-8.0496],[110.6103,-8.0434],[110.6214,-8.0431],[110.6299,-8.0464],[110.6375,-8.0432],[110.6419,-8.0432],[110.6435,-8.0454],[110.6439,-8.0565],[110.6403,-8.0565],[110.636,-8.0536],[110.6302,-8.0554],[110.6276,-8.0599],[110.6298,-8.062],[110.6369,-8.062],[110.6389,-8.0706],[110.6364,-8.0709],[110.6362,-8.076],[110.63,-8.0782],[110.6278,-8.0769],[110.6207,-8.077],[110.6165,-8.08],[110.6159,-8.0836],[110.6217,-8.0967],[110.6189,-8.1033],[110.6088,-8.1124],[110.6074,-8.1147],[110.6081,-8.118],[110.6004,-8.1269],[110.6017,-8.1381],[110.5989,-8.142],[110.6,-8.1452],[110.5963,-8.1493],[110.5948,-8.1472],[110.5937,-8.1482],[110.585,-8.1447],[110.5834,-8.1409],[110.5794,-8.1382],[110.5637,-8.1368],[110.5535,-8.1334],[110.5506,-8.1346],[110.5487,-8.1288],[110.5458,-8.1272],[110.5456,-8.1187],[110.5566,-8.1005],[110.5576,-8.0778]]],[[[110.5852,-8.1456],[110.5855,-8.1454],[110.5857,-8.1455],[110.5855,-8.1458],[110.5852,-8.1456]]]]}},{"type":"Feature","properties":{"NAME":"TEPUS"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.6766,-8.1853],[110.6766,-8.1856],[110.6764,-8.1857],[110.6764,-8.1854],[110.6766,-8.1853]]],[[[110.678,-8.1847],[110.6778,-8.1844],[110.6783,-8.1841],[110.6785,-8.1848],[110.678,-8.1847]]],[[[110.6783,-8.1835],[110.6784,-8.183],[110.6789,-8.183],[110.6789,-8.1838],[110.6783,-8.1835]]],[[[110.6972,-8.1271],[110.6978,-8.1335],[110.6921,-8.1458],[110.693,-8.1586],[110.6912,-8.1622],[110.6912,-8.1779],[110.6885,-8.1804],[110.6891,-8.1849],[110.6864,-8.1856],[110.6837,-8.1845],[110.6833,-8.1822],[110.6792,-8.1831],[110.6762,-8.1806],[110.6737,-8.1816],[110.6729,-8.1793],[110.6677,-8.1764],[110.6621,-8.1768],[110.6587,-8.1728],[110.6541,-8.1733],[110.6515,-8.1717],[110.6524,-8.1702],[110.644,-8.1685],[110.6367,-8.1621],[110.6251,-8.1585],[110.6132,-8.1521],[110.6081,-8.1475],[110.6,-8.1452],[110.5989,-8.1423],[110.6017,-8.1381],[110.6004,-8.1269],[110.6081,-8.118],[110.6074,-8.1147],[110.6088,-8.1124],[110.6189,-8.1033],[110.6217,-8.0967],[110.6159,-8.0836],[110.6165,-8.08],[110.6207,-8.077],[110.6278,-8.0769],[110.63,-8.0782],[110.6351,-8.0765],[110.6364,-8.0709],[110.6389,-8.0706],[110.6367,-8.0616],[110.6298,-8.062],[110.6276,-8.0602],[110.6302,-8.0554],[110.636,-8.0536],[110.6403,-8.0565],[110.6455,-8.0571],[110.651,-8.0636],[110.6612,-8.0657],[110.6634,-8.0706],[110.6623,-8.0742],[110.6701,-8.0809],[110.687,-8.0792],[110.7079,-8.0995],[110.7111,-8.1008],[110.714,-8.1061],[110.7141,-8.1122],[110.7047,-8.1223],[110.6997,-8.1234],[110.6972,-8.1271]]],[[[110.6714,-8.1802],[110.6715,-8.18],[110.6718,-8.1799],[110.6717,-8.1805],[110.6714,-8.1802]]],[[[110.662,-8.1775],[110.6623,-8.1773],[110.6626,-8.1777],[110.6622,-8.1779],[110.662,-8.1775]]],[[[110.6043,-8.1479],[110.6046,-8.1476],[110.605,-8.1476],[110.6042,-8.1483],[110.6043,-8.1479]]]]}},{"type":"Feature","properties":{"NAME":"WONOSARI"},"geometry":{"type":"MultiPolygon","coordinates":[[[[110.5936,-8.0062],[110.592,-8.008],[110.5911,-8.0266],[110.591,-8.0301],[110.5927,-8.0316],[110.5894,-8.0391],[110.591,-8.0403],[110.5888,-8.0464],[110.5906,-8.0585],[110.5861,-8.0601],[110.5817,-8.0596],[110.5782,-8.055],[110.5718,-8.0509],[110.5631,-8.0498],[110.5614,-8.0445],[110.5636,-8.0348],[110.5681,-8.0321],[110.5699,-8.0233],[110.5726,-8.0242],[110.5725,-8.0222],[110.5706,-8.022],[110.5717,-8.0203],[110.57,-8.018],[110.5661,-8.0172],[110.5643,-8.0139],[110.5665,-8.012],[110.5656,-8.0096],[110.5669,-8.0046],[110.5588,-8.0003],[110.5569,-7.9972],[110.5577,-7.9953],[110.5602,-7.996],[110.561,-7.9884],[110.5558,-7.9883],[110.5554,-7.9868],[110.5577,-7.9856],[110.5603,-7.9799],[110.5535,-7.978],[110.5501,-7.9789],[110.5498,-7.9775],[110.5572,-7.9651],[110.558,-7.9568],[110.5611,-7.9584],[110.5622,-7.9527],[110.5643,-7.9544],[110.5639,-7.9577],[110.5657,-7.9584],[110.5787,-7.9515],[110.582,-7.9519],[110.5866,-7.9554],[110.5896,-7.9517],[110.5839,-7.9357],[110.5831,-7.9211],[110.5793,-7.9132],[110.5835,-7.9092],[110.5855,-7.9022],[110.5879,-7.9001],[110.5881,-7.9019],[110.5933,-7.9065],[110.6,-7.9093],[110.6074,-7.9089],[110.6151,-7.9163],[110.621,-7.9165],[110.6215,-7.9269],[110.617,-7.9363],[110.6166,-7.9519],[110.6219,-7.9531],[110.6217,-7.9587],[110.6241,-7.9599],[110.6235,-7.9655],[110.6259,-7.9694],[110.6288,-7.9686],[110.6286,-7.9716],[110.6305,-7.9736],[110.6301,-7.9821],[110.6267,-7.9854],[110.6235,-7.9852],[110.624,-7.9917],[110.6124,-7.9988],[110.6077,-8.0089],[110.5956,-8.0049],[110.5936,-8.0062]]]]}}]};
+
+const PARTAI_FULLNAME = {
+  PKB:'Partai Kebangkitan Bangsa', GERINDRA:'Partai Gerindra', PDIP:'PDI Perjuangan',
+  GOLKAR:'Partai Golkar', NASDEM:'Partai NasDem', BURUH:'Partai Buruh',
+  GELORA:'Partai Gelora', PKS:'PKS', PKN:'Partai Kebangkitan Nusantara',
+  HANURA:'Partai Hanura', GARUDA:'Partai Garuda', PAN:'PAN',
+  PBB:'Partai Bulan Bintang', DEMOKRAT:'Partai Demokrat', PSI:'PSI',
+  PERINDO:'Partai Perindo', PPP:'PPP', UMMAT:'Partai Ummat'
+};
+const PARTAI_COLOR = {
+  PKB:'#0f8a4f', GERINDRA:'#d62027', PDIP:'#a31d29', GOLKAR:'#f7c61b',
+  NASDEM:'#1b6dc5', BURUH:'#7a3a0a', GELORA:'#0d8a8a', PKS:'#16683e',
+  PKN:'#5e3997', HANURA:'#b86a00', GARUDA:'#2b3a55', PAN:'#1473b3',
+  PBB:'#0a5c3a', DEMOKRAT:'#0a4a83', PSI:'#c81e2f', PERINDO:'#1a7ab8',
+  PPP:'#0b6c3a', UMMAT:'#2a3458'
+};
+const DAPIL_COLOR = ['#b8341c', '#c8923a', '#0d8a6a', '#1b6dc5', '#5e3997'];
+
+const KEC_DAPIL = {};
+Object.entries(DATA.dapil_kecamatan).forEach(([d, kecs]) => {
+  kecs.forEach(k => KEC_DAPIL[k] = parseInt(d));
+});
+
+const fmt = n => n.toLocaleString('id-ID');
+const pct = (a, b) => b > 0 ? (a/b*100).toFixed(2) : '0.00';
+const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
+
+// Build flat list of "elected names per (dapil, partai)" for quick lookup
+const ELECTED_SET = new Set();
+Object.entries(DATA.terpilih).forEach(([d, partai_dict]) => {
+  Object.entries(partai_dict).forEach(([p, calegs]) => {
+    calegs.forEach(c => {
+      ELECTED_SET.add(`${d}|${p}|${c.nama}`);
+    });
+  });
+});
+
+// Find top caleg overall
+let topCaleg = {nama: '', total: 0, partai: '', dapil: 0};
+Object.entries(DATA.caleg).forEach(([d, partai_dict]) => {
+  Object.entries(partai_dict).forEach(([p, calegs]) => {
+    calegs.forEach(c => {
+      if (c.total > topCaleg.total) {
+        topCaleg = {nama: c.nama, total: c.total, partai: p, dapil: d};
+      }
+    });
+  });
+});
+
+// =========================================================
+// MAP PROJECTION
+// =========================================================
+const W = 800, H = 600;
+const PADDING = 20;
+
+function computeBounds(features) {
+  let minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity;
+  function walk(c) {
+    if (typeof c[0] === 'number') {
+      if (c[0]<minX) minX=c[0]; if (c[0]>maxX) maxX=c[0];
+      if (c[1]<minY) minY=c[1]; if (c[1]>maxY) maxY=c[1];
+    } else c.forEach(walk);
+  }
+  features.forEach(f => walk(f.geometry.coordinates));
+  return {minX, maxX, minY, maxY};
+}
+const B = computeBounds(GEO.features);
+const sx = (W - 2*PADDING) / (B.maxX - B.minX);
+const sy = (H - 2*PADDING) / (B.maxY - B.minY);
+const scale = Math.min(sx, sy);
+const offX = (W - (B.maxX - B.minX) * scale) / 2;
+const offY = (H - (B.maxY - B.minY) * scale) / 2;
+
+function project(lng, lat) {
+  return [offX + (lng - B.minX) * scale,
+          offY + (B.maxY - lat) * scale];
+}
+function pathFromGeom(geom) {
+  let d = '';
+  function ring(coords) {
+    coords.forEach((pt, i) => {
+      const [x, y] = project(pt[0], pt[1]);
+      d += (i===0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    d += 'Z';
+  }
+  if (geom.type === 'Polygon') geom.coordinates.forEach(ring);
+  else if (geom.type === 'MultiPolygon') geom.coordinates.forEach(poly => poly.forEach(ring));
+  return d;
+}
+function centroid(geom) {
+  const pts = [];
+  function walk(c) {
+    if (typeof c[0] === 'number') pts.push(c);
+    else c.forEach(walk);
+  }
+  walk(geom.coordinates);
+  let sx=0, sy=0;
+  pts.forEach(([x,y]) => { sx+=x; sy+=y; });
+  return [sx/pts.length, sy/pts.length];
+}
+
+function mixColor(c1, c2, t) {
+  const parse = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+  const [r1,g1,b1] = parse(c1), [r2,g2,b2] = parse(c2);
+  return `rgb(${Math.round(r1+(r2-r1)*t)},${Math.round(g1+(g2-g1)*t)},${Math.round(b1+(b2-b1)*t)})`;
+}
+
+// =========================================================
+// MAP RENDER
+// =========================================================
+const svg = document.getElementById('map-svg');
+const tt = document.getElementById('tt');
+
+function renderMap(mode) {
+  const kecData = {};
+  Object.entries(DATA.suara_partai).forEach(([d, kecs]) => {
+    Object.entries(kecs).forEach(([k, parties]) => {
+      kecData[k] = { dapil: parseInt(d), parties, total: Object.values(parties).reduce((a,b)=>a+b, 0) };
+    });
+  });
+
+  let svgContent = '';
+  GEO.features.forEach(f => {
+    const name = f.properties.NAME;
+    const d = pathFromGeom(f.geometry);
+    const info = kecData[name];
+    let fill = '#ddd', tooltipBody = '';
+    if (info) {
+      if (mode === 'winner') {
+        const sorted = Object.entries(info.parties).sort((a,b)=>b[1]-a[1]);
+        const winner = sorted[0][0];
+        fill = PARTAI_COLOR[winner] || '#999';
+        tooltipBody = `<div class="tt-row"><span>Pemenang:</span><b>${winner}</b></div>
+          <div class="tt-row"><span>Suara:</span><b>${fmt(sorted[0][1])} (${pct(sorted[0][1], info.total)}%)</b></div>`;
+      } else if (mode === 'dapil') {
+        fill = DAPIL_COLOR[info.dapil - 1];
+        tooltipBody = `<div class="tt-row"><span>Dapil:</span><b>${info.dapil}</b></div>`;
+      } else if (mode === 'partisipasi') {
+        const pm = DATA.data_pemilih[name];
+        const p = pm.guna / pm.dpt * 100;
+        const t = Math.min(1, Math.max(0, (p - 70) / 25));
+        const r = Math.round(240 - t * 200);
+        const g = Math.round(220 - t * 80);
+        const b = Math.round(200 - t * 170);
+        fill = `rgb(${r},${g},${b})`;
+        tooltipBody = `<div class="tt-row"><span>Partisipasi:</span><b>${p.toFixed(2)}%</b></div>
+          <div class="tt-row"><span>Pengguna hak:</span><b>${fmt(pm.guna)} / ${fmt(pm.dpt)}</b></div>`;
+      } else {
+        const s = info.parties[mode] || 0;
+        const p = s / info.total * 100;
+        const t = Math.min(1, p / 35);
+        const base = PARTAI_COLOR[mode] || '#666';
+        fill = mixColor('#f4efe6', base, 0.15 + t * 0.85);
+        tooltipBody = `<div class="tt-row"><span>${mode}:</span><b>${fmt(s)} (${p.toFixed(2)}%)</b></div>
+          <div class="tt-row"><span>Total sah:</span><b>${fmt(info.total)}</b></div>`;
+      }
+    }
+    svgContent += `<path class="kec-path" data-kec="${name}" d="${d}" fill="${fill}" data-tt='${tooltipBody.replace(/'/g, "&apos;")}'></path>`;
+  });
+  GEO.features.forEach(f => {
+    const name = f.properties.NAME;
+    const [cx, cy] = centroid(f.geometry);
+    const [x, y] = project(cx, cy);
+    svgContent += `<text class="kec-label" x="${x}" y="${y+3}">${name}</text>`;
+  });
+  svg.innerHTML = svgContent;
+
+  svg.querySelectorAll('.kec-path').forEach(p => {
+    p.addEventListener('mouseenter', e => {
+      const name = e.target.dataset.kec;
+      tt.style.opacity = 1;
+      const ttBody = e.target.dataset.tt || '';
+      tt.innerHTML = `<div class="tt-name">${name}</div>${ttBody}`;
+    });
+    p.addEventListener('mousemove', e => {
+      tt.style.left = (e.pageX + 14) + 'px';
+      tt.style.top = (e.pageY + 14) + 'px';
+    });
+    p.addEventListener('mouseleave', () => { tt.style.opacity = 0; });
+    p.addEventListener('click', e => {
+      svg.querySelectorAll('.kec-path').forEach(x => x.classList.remove('selected'));
+      e.target.classList.add('selected');
+      renderDetail(e.target.dataset.kec);
+    });
+  });
+  renderLegend(mode);
+}
+
+function renderLegend(mode) {
+  const lg = document.getElementById('legend');
+  if (mode === 'winner') {
+    const winners = new Set();
+    Object.values(DATA.pemenang_kecamatan).forEach(p => winners.add(p.partai));
+    lg.innerHTML = [...winners].map(p =>
+      `<span class="leg-item"><span class="leg-sw" style="background:${PARTAI_COLOR[p]}"></span>${p}</span>`
+    ).join('');
+  } else if (mode === 'dapil') {
+    lg.innerHTML = [1,2,3,4,5].map(d =>
+      `<span class="leg-item"><span class="leg-sw" style="background:${DAPIL_COLOR[d-1]}"></span>Dapil ${d}</span>`
+    ).join('');
+  } else if (mode === 'partisipasi') {
+    lg.innerHTML = `<span class="leg-item"><span class="leg-sw" style="background:#f0dcc8"></span>≤70%</span>
+      <span class="leg-item"><span class="leg-sw" style="background:#9cb060"></span>~80%</span>
+      <span class="leg-item"><span class="leg-sw" style="background:#28a01e"></span>≥95%</span>`;
+  } else {
+    const base = PARTAI_COLOR[mode];
+    lg.innerHTML = `<span class="leg-item"><span class="leg-sw" style="background:${mixColor('#f4efe6', base, 0.15)}"></span>Rendah</span>
+      <span class="leg-item"><span class="leg-sw" style="background:${mixColor('#f4efe6', base, 0.55)}"></span>Sedang</span>
+      <span class="leg-item"><span class="leg-sw" style="background:${base}"></span>Tinggi (≥35%)</span>`;
+  }
+}
+
+// =========================================================
+// DETAIL PANEL
+// =========================================================
+function renderDetail(kecName) {
+  let parties, total, name, sub, pemilihHtml='', kursiData={};
+  if (kecName) {
+    const d = KEC_DAPIL[kecName];
+    parties = DATA.suara_partai[d][kecName];
+    total = Object.values(parties).reduce((a,b)=>a+b, 0);
+    name = cap(kecName);
+    sub = `Kecamatan · Dapil ${d} (${DATA.dapil_kecamatan[d].length} kec, ${DATA.alokasi_kursi[d]} kursi)`;
+    const pm = DATA.data_pemilih[kecName];
+    pemilihHtml = `
+      <div class="pmlh-cell"><div class="pmlh-l">DPT</div><div class="pmlh-v">${fmt(pm.dpt)}</div></div>
+      <div class="pmlh-cell"><div class="pmlh-l">Suara Sah</div><div class="pmlh-v">${fmt(pm.sah)}</div></div>
+      <div class="pmlh-cell"><div class="pmlh-l">Partisipasi</div><div class="pmlh-v">${(pm.guna/pm.dpt*100).toFixed(1)}%</div></div>
+    `;
+    document.getElementById('d-tag').textContent = `DAPIL ${d}`;
+    document.getElementById('d-suara-meta').textContent = `Total Sah: ${fmt(total)}`;
+  } else {
+    parties = DATA.agregat_kabupaten;
+    total = DATA.total_suara_sah;
+    name = 'Kabupaten Gunungkidul';
+    sub = 'Agregat 18 Kecamatan · 5 Daerah Pemilihan · 45 Kursi';
+    kursiData = DATA.total_kursi_partai;
+    const totalDpt = Object.values(DATA.data_pemilih).reduce((a,b)=>a+b.dpt, 0);
+    const totalGuna = Object.values(DATA.data_pemilih).reduce((a,b)=>a+b.guna, 0);
+    pemilihHtml = `
+      <div class="pmlh-cell"><div class="pmlh-l">Total DPT</div><div class="pmlh-v">${fmt(totalDpt)}</div></div>
+      <div class="pmlh-cell"><div class="pmlh-l">Suara Sah</div><div class="pmlh-v">${fmt(total)}</div></div>
+      <div class="pmlh-cell"><div class="pmlh-l">Partisipasi</div><div class="pmlh-v">${(totalGuna/totalDpt*100).toFixed(1)}%</div></div>
+    `;
+    document.getElementById('d-tag').textContent = 'AGREGAT KABUPATEN';
+    document.getElementById('d-suara-meta').textContent = `Total Sah: ${fmt(total)}`;
+  }
+  document.getElementById('d-name').textContent = name;
+  document.getElementById('d-sub').textContent = sub;
+  document.getElementById('d-pemilih').innerHTML = pemilihHtml;
+
+  const sorted = Object.entries(parties).sort((a,b)=>b[1]-a[1]);
+  const maxSuara = sorted[0][1];
+  document.getElementById('d-tbody').innerHTML = sorted.map(([p, s], i) => {
+    const k = kursiData[p] || 0;
+    const kHtml = kecName ? '<span style="color:var(--ink-soft);font-size:10px">—</span>'
+      : (k > 0 ? `<span class="p-kursi">${k}</span>` : `<span class="p-kursi zero">0</span>`);
+    return `<tr class="${i===0 ? 'winner' : ''}">
+      <td class="p-rank">${(i+1).toString().padStart(2,'0')}</td>
+      <td><span class="p-name"><span class="p-swatch" style="--c:${PARTAI_COLOR[p]}"></span>${p}</span></td>
+      <td><div class="p-bar-wrap"><div class="p-bar" style="--c:${PARTAI_COLOR[p]};width:${s/maxSuara*100}%"></div></div></td>
+      <td class="p-pct">${pct(s, total)}%</td>
+      <td class="r">${kHtml}</td>
+    </tr>`;
+  }).join('');
+}
+
+// =========================================================
+// DAPIL TABS
+// =========================================================
+function renderDapilTabs() {
+  const tabs = document.getElementById('dapil-tabs');
+  const labels = {
+    1: 'Wonosari, Playen',
+    2: 'Nglipar, Patuk, Ngawen, Gedangsari',
+    3: 'Karangmojo, Ponjong, Semin',
+    4: 'Tepus, Semanu, Rongkop, Girisubo',
+    5: 'Saptosari, Paliyan, Panggang, Tanjungsari, Purwosari',
+  };
+  tabs.innerHTML = [1,2,3,4,5].map(d => `
+    <button class="dapil-tab" data-dapil="${d}">
+      Dapil ${d}
+      <small>${labels[d]}</small>
+      <small>${DATA.alokasi_kursi[d]} kursi</small>
+    </button>
+  `).join('');
+  tabs.querySelectorAll('.dapil-tab').forEach(b => {
+    b.addEventListener('click', () => {
+      tabs.querySelectorAll('.dapil-tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderDapilContent(parseInt(b.dataset.dapil));
+    });
+  });
+  tabs.querySelector('[data-dapil="1"]').classList.add('active');
+  renderDapilContent(1);
+}
+
+function renderDapilContent(d) {
+  const parties = DATA.agregat_dapil[d];
+  const kursi = DATA.kursi_dapil[d];
+  const total = Object.values(parties).reduce((a,b)=>a+b, 0);
+  const alokasi = DATA.alokasi_kursi[d];
+  const sorted = Object.entries(parties).sort((a,b)=>b[1]-a[1]);
+  const maxSuara = sorted[0][1];
+
+  const kursiList = [];
+  Object.entries(kursi).forEach(([p, count]) => {
+    for (let i=0; i<count; i++) kursiList.push(p);
+  });
+  const seatsHtml = kursiList.map(p =>
+    `<div class="kursi-seat" style="--c:${PARTAI_COLOR[p]}" title="${p}">${PARTAI_FULLNAME[p].charAt(0)}</div>`
+  ).join('');
+
+  // Terpilih list for this dapil
+  const terpilih = DATA.terpilih[d] || {};
+  const terpilihHtml = Object.entries(terpilih).map(([p, calegs]) => {
+    return calegs.map(c =>
+      `<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted var(--grid)">
+        <span class="p-swatch" style="--c:${PARTAI_COLOR[p]}"></span>
+        <div style="flex:1">
+          <div style="font-family:'Fraunces',serif;font-weight:600;font-size:14px">${c.nama}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft)">${p} · No.${c.no}</div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600">${fmt(c.suara)}</div>
+      </div>`
+    ).join('');
+  }).join('');
+
+  const tableHtml = sorted.map(([p, s], i) => {
+    const k = kursi[p] || 0;
+    const kHtml = k > 0 ? `<span class="p-kursi">${k}</span>` : `<span class="p-kursi zero">—</span>`;
+    return `<tr class="${i===0 ? 'winner' : ''}">
+      <td class="p-rank">${(i+1).toString().padStart(2,'0')}</td>
+      <td><span class="p-name"><span class="p-swatch" style="--c:${PARTAI_COLOR[p]}"></span>${p}</span></td>
+      <td><div class="p-bar-wrap"><div class="p-bar" style="--c:${PARTAI_COLOR[p]};width:${s/maxSuara*100}%"></div></div></td>
+      <td class="p-pct">${pct(s, total)}%</td>
+      <td class="r">${kHtml}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('dapil-content').innerHTML = `
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 0;">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px">
+          Distribusi ${alokasi} Kursi
+        </div>
+        <div class="kursi-row">${seatsHtml}</div>
+        <div style="font-family:'Fraunces',serif;font-style:italic;color:var(--ink-soft);font-size:13px;margin-top:4px">
+          ${Object.entries(kursi).map(([p,k]) => `${p}·${k}`).join('  ·  ')}
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px">
+          Suara Sah Dapil
+        </div>
+        <div style="font-family:'Fraunces',serif;font-weight:900;font-size:34px;line-height:1">${fmt(total)}</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);margin-top:4px">
+          ${DATA.dapil_kecamatan[d].join(' · ')}
+        </div>
+        <div style="font-family:'Fraunces',serif;font-style:italic;font-size:14px;margin-top:10px">
+          Pemenang dapil: <strong style="color:${PARTAI_COLOR[sorted[0][0]]}">${sorted[0][0]}</strong>
+          dengan ${pct(sorted[0][1], total)}% suara dan ${kursi[sorted[0][0]] || 0} kursi.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; margin-bottom: 0;">
+      <div>
+        <div class="sect-h" style="margin-bottom: 8px"><div class="sect-t" style="font-size:14px">Suara Partai</div></div>
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th style="width:22px"></th>
+              <th>Partai</th>
+              <th class="r" style="width:30%">Suara</th>
+              <th class="r" style="width:50px">%</th>
+              <th class="r" style="width:50px">Kursi</th>
+            </tr>
+          </thead>
+          <tbody>${tableHtml}</tbody>
+        </table>
+      </div>
+      <div>
+        <div class="sect-h" style="margin-bottom: 8px">
+          <div class="sect-t" style="font-size:14px">Anggota Terpilih</div>
+          <div class="sect-meta">${alokasi} orang</div>
+        </div>
+        <div>${terpilihHtml}</div>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================
+// KECAMATAN COMPARISON TABLE
+// =========================================================
+function renderKecTable() {
+  const rows = Object.entries(DATA.pemenang_kecamatan)
+    .sort((a, b) => b[1].total_sah - a[1].total_sah);
+  document.getElementById('kec-tbody').innerHTML = rows.map(([kec, info]) => {
+    const pm = DATA.data_pemilih[kec];
+    const part = (pm.guna/pm.dpt*100).toFixed(1);
+    return `<tr style="cursor:pointer" onclick="document.querySelector('.nav-btn[data-view=peta]').click();document.querySelector('[data-kec=\"${kec}\"]').dispatchEvent(new Event('click'))">
+      <td class="p-name">${cap(kec)}</td>
+      <td><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft)">DP-${KEC_DAPIL[kec]}</span></td>
+      <td><span class="p-swatch" style="--c:${PARTAI_COLOR[info.partai]}"></span><strong>${info.partai}</strong></td>
+      <td class="p-vote">${fmt(info.suara)}</td>
+      <td class="p-pct">${info.persen.toFixed(1)}%</td>
+      <td class="p-vote">${fmt(info.total_sah)}</td>
+      <td class="p-vote">${fmt(pm.dpt)}</td>
+      <td class="p-pct">${part}%</td>
+    </tr>`;
+  }).join('');
+}
+
+// =========================================================
+// CALEG VIEW
+// =========================================================
+function initCalegFilters() {
+  const partaiSelect = document.getElementById('filter-partai');
+  const partaiSet = new Set();
+  Object.values(DATA.caleg).forEach(d => Object.keys(d).forEach(p => partaiSet.add(p)));
+  [...partaiSet].sort().forEach(p => {
+    partaiSelect.innerHTML += `<option value="${p}">${p}</option>`;
+  });
+
+  ['filter-dapil', 'filter-partai', 'filter-nama', 'filter-terpilih'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderCalegGrid);
+  });
+}
+
+function renderCalegGrid() {
+  const fd = document.getElementById('filter-dapil').value;
+  const fp = document.getElementById('filter-partai').value;
+  const fn = document.getElementById('filter-nama').value.toLowerCase();
+  const ft = document.getElementById('filter-terpilih').value;
+
+  const items = [];
+  Object.entries(DATA.caleg).forEach(([d, partai_dict]) => {
+    if (fd && fd !== d) return;
+    Object.entries(partai_dict).forEach(([p, calegs]) => {
+      if (fp && fp !== p) return;
+      // Sort within partai by suara desc
+      const sorted = [...calegs].sort((a,b) => b.total - a.total);
+      const nKursi = DATA.kursi_dapil[d][p] || 0;
+      sorted.forEach((c, rank) => {
+        const elected = ELECTED_SET.has(`${d}|${p}|${c.nama}`);
+        if (ft === '1' && !elected) return;
+        if (ft === '0' && elected) return;
+        if (fn && !c.nama.toLowerCase().includes(fn)) return;
+        items.push({dapil: d, partai: p, caleg: c, elected, rank: rank+1});
+      });
+    });
+  });
+
+  // Sort: by dapil, then partai, then rank
+  items.sort((a, b) => {
+    if (a.dapil !== b.dapil) return parseInt(a.dapil) - parseInt(b.dapil);
+    if (a.partai !== b.partai) return a.partai.localeCompare(b.partai);
+    return a.rank - b.rank;
+  });
+
+  document.getElementById('caleg-count').textContent =
+    `Menampilkan ${items.length} caleg`;
+
+  // Render cards
+  const html = items.map(it => {
+    const c = it.caleg;
+    const maxKec = Math.max(...Object.values(c.suara), 1);
+    const barsHtml = Object.entries(c.suara).map(([kec, s]) =>
+      `<div class="cc-bar">
+        <span class="cc-bar-name">${cap(kec)}</span>
+        <span class="cc-bar-track"><span class="cc-bar-fill" style="--c:${PARTAI_COLOR[it.partai]};width:${s/maxKec*100}%"></span></span>
+        <span class="cc-bar-val">${fmt(s)}</span>
+      </div>`
+    ).join('');
+    return `<div class="caleg-card ${it.elected ? 'elected' : ''}">
+      <div class="cc-rank">${it.partai} · No. urut ${c.no} · Dapil ${it.dapil}</div>
+      <div class="cc-name">${c.nama}</div>
+      <div class="cc-meta">
+        <span class="p-swatch" style="--c:${PARTAI_COLOR[it.partai]}"></span>${PARTAI_FULLNAME[it.partai]}
+      </div>
+      <div class="cc-total-l">Total Suara</div>
+      <div class="cc-total" style="color:${PARTAI_COLOR[it.partai]}">${fmt(c.total)}</div>
+      <div class="cc-bars">${barsHtml}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('caleg-grid').innerHTML = html || '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--ink-soft);font-style:italic">Tidak ada caleg yang cocok dengan filter.</div>';
+}
+
+// =========================================================
+// TERPILIH VIEW
+// =========================================================
+function initTerpilihFilters() {
+  const partaiSelect = document.getElementById('t-filter-partai');
+  const partaiSet = new Set();
+  Object.values(DATA.terpilih).forEach(d => Object.keys(d).forEach(p => partaiSet.add(p)));
+  [...partaiSet].sort().forEach(p => {
+    partaiSelect.innerHTML += `<option value="${p}">${p}</option>`;
+  });
+  ['t-filter-dapil', 't-filter-partai', 't-sort'].forEach(id => {
+    document.getElementById(id).addEventListener('change', renderTerpilihTable);
+  });
+}
+
+function renderTerpilihTable() {
+  const fd = document.getElementById('t-filter-dapil').value;
+  const fp = document.getElementById('t-filter-partai').value;
+  const sort = document.getElementById('t-sort').value;
+
+  const items = [];
+  Object.entries(DATA.terpilih).forEach(([d, partai_dict]) => {
+    if (fd && fd !== d) return;
+    Object.entries(partai_dict).forEach(([p, calegs]) => {
+      if (fp && fp !== p) return;
+      calegs.forEach(c => {
+        items.push({dapil: d, partai: p, ...c});
+      });
+    });
+  });
+
+  if (sort === 'dapil') {
+    items.sort((a,b) => parseInt(a.dapil) - parseInt(b.dapil) || a.partai.localeCompare(b.partai) || b.suara - a.suara);
+  } else if (sort === 'suara') {
+    items.sort((a,b) => b.suara - a.suara);
+  } else if (sort === 'partai') {
+    items.sort((a,b) => a.partai.localeCompare(b.partai) || b.suara - a.suara);
+  } else if (sort === 'nama') {
+    items.sort((a,b) => a.nama.localeCompare(b.nama));
+  }
+
+  document.getElementById('terpilih-tbody').innerHTML = items.map((it, i) =>
+    `<tr>
+      <td class="t-rank">${(i+1).toString().padStart(2,'0')}</td>
+      <td class="t-nama">${it.nama}</td>
+      <td><span class="p-swatch" style="--c:${PARTAI_COLOR[it.partai]}"></span><strong>${it.partai}</strong></td>
+      <td><span class="t-dapil">DP-${it.dapil}</span></td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft)">No. ${it.no}</td>
+      <td class="r" style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600">${fmt(it.suara)}</td>
+    </tr>`
+  ).join('');
+}
+
+// =========================================================
+// KPI
+// =========================================================
+function renderKPI() {
+  const sorted = Object.entries(DATA.agregat_kabupaten).sort((a,b)=>b[1]-a[1]);
+  const winner = sorted[0];
+  document.getElementById('kpi-winner').textContent = winner[0];
+  document.getElementById('kpi-winner').style.color = PARTAI_COLOR[winner[0]];
+  document.getElementById('kpi-winner-sub').textContent = `${pct(winner[1], DATA.total_suara_sah)}% · ${fmt(winner[1])} suara`;
+
+  const kursiSort = Object.entries(DATA.total_kursi_partai).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('kpi-kursi').textContent = kursiSort[0][1];
+  document.getElementById('kpi-kursi').style.color = PARTAI_COLOR[kursiSort[0][0]];
+  document.getElementById('kpi-kursi-sub').textContent = `${kursiSort[0][0]} · dari 45 kursi DPRD`;
+
+  const tc = document.getElementById('kpi-topcaleg');
+  tc.textContent = topCaleg.nama.split(',')[0].split(' ').slice(0, 2).join(' ');
+  tc.style.color = PARTAI_COLOR[topCaleg.partai];
+  document.getElementById('kpi-topcaleg-sub').textContent =
+    `${topCaleg.partai} · ${fmt(topCaleg.total)} suara · DP-${topCaleg.dapil}`;
+
+  const totalDpt = Object.values(DATA.data_pemilih).reduce((a,b)=>a+b.dpt, 0);
+  const totalGuna = Object.values(DATA.data_pemilih).reduce((a,b)=>a+b.guna, 0);
+  document.getElementById('kpi-part').textContent = (totalGuna/totalDpt*100).toFixed(1) + '%';
+  document.getElementById('kpi-part-sub').textContent = `${fmt(totalGuna)} dari ${fmt(totalDpt)} DPT`;
+}
+
+// =========================================================
+// NAV
+// =========================================================
+document.querySelectorAll('.nav-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('view-' + b.dataset.view).classList.add('active');
+  });
+});
+
+document.getElementById('map-modes').addEventListener('click', e => {
+  if (e.target.classList.contains('map-ctrl')) {
+    document.querySelectorAll('.map-ctrl').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    renderMap(e.target.dataset.mode);
+  }
+});
+
+// =========================================================
+// INIT
+// =========================================================
+renderKPI();
+renderMap('winner');
+renderDetail(null);
+renderDapilTabs();
+renderKecTable();
+initCalegFilters();
+renderCalegGrid();
+initTerpilihFilters();
+renderTerpilihTable();
+</script>
+</body>
+</html>
